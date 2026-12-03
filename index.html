@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Veckomenyn 14" />
+  <title>Veckomenyn 14 – Matsedel & Inköpslista</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1b2640;
+      --border: #273554;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #10b981;
+      --primary-dark: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --accent: #38bdf8;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 17, 32, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #10b981, #059669);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #fff;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    /* Buttons & Inputs */
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 13px;
+      transition: transform 0.08s ease, background 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #052e16;
+      padding: 10px 14px;
+    }
+
+    .btn-primary:hover {
+      background: #34d399;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+
+    .btn-secondary:hover {
+      background: #243252;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 8px;
+    }
+
+    .btn-ghost:hover {
+      color: var(--text);
+      background: var(--surface-2);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      padding: 8px 12px;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      width: 100%;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    /* Container & Cards */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 12px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 45;
+      background: rgba(19, 28, 49, 0.96);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .nav-btn {
+      flex: 1;
+      max-width: 180px;
+      background: transparent;
+      color: var(--text-muted);
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      border-radius: 10px;
+    }
+
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .nav-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* Grid & Chips */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      color: #6ee7b7;
+      border-color: var(--primary);
+    }
+
+    label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    /* Meal Plan Cards */
+    .week-heading {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 18px 0 10px 0;
+    }
+
+    .day-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .day-card.locked {
+      border-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .day-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .day-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+
+    .day-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .cat-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
+    .day-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0;
+      word-break: break-word;
+    }
+
+    .day-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .day-ingredients {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      font-size: 13px;
+    }
+
+    .ing-pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .ing-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 4px 8px;
+      border-radius: 7px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    /* Shopping List */
+    .sub-tabs {
+      display: flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .sub-tab {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .sub-tab.active {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .progress-wrap {
+      background: var(--bg);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 8px 0 14px 0;
+      border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.2s ease;
+    }
+
+    .dept-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin: 14px 0 6px 0;
+    }
+
+    .shop-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .shop-item.checked {
+      opacity: 0.52;
+      background: rgba(11, 17, 32, 0.5);
+    }
+
+    .shop-item.checked .shop-name {
+      text-decoration: line-through;
+    }
+
+    .shop-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .checkbox-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #052e16;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .shop-item.checked .checkbox-box {
+      background: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .shop-amount {
+      font-size: 13px;
+      font-weight: 700;
+      color: #6ee7b7;
+      white-space: nowrap;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.8);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+
+    .ing-edit-row {
+      display: grid;
+      grid-template-columns: 2fr 0.9fr 0.9fr 1.3fr auto;
+      gap: 6px;
+      margin-bottom: 8px;
+      align-items: center;
+    }
+
+    @media (max-width: 540px) {
+      .ing-edit-row {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid var(--primary);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">14D</div>
+        <div>
+          <h1>Veckomenyn 14</h1>
+          <span id="headerSubtitle">14 dagars matsedel & inköpslista</span>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button class="btn-secondary btn-sm" id="installAppBtn" title="Installera som app">
+          📲 App
+        </button>
+        <button class="btn-secondary btn-sm" id="openSettingsBtn" title="Backup & inställningar">
+          ⚙️
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- TAB 1: MATSEDEL & GENERATOR -->
+    <section id="view-plan">
+      <div class="card">
+        <div class="card-title">
+          <span>1. Lägg till egna rätter du vill ha med</span>
+          <button class="btn-ghost btn-sm" id="toggleCustomDrawerBtn">+ Ny rätt</button>
+        </div>
+
+        <div id="customRecipeForm">
+          <div class="grid-2" style="margin-bottom: 10px;">
+            <div>
+              <label class="field-label">Maträttens namn (t.ex. "Krämig kycklingpasta")</label>
+              <input type="text" id="customDishName" placeholder="Skriv maträtt..." />
+            </div>
+            <div>
+              <label class="field-label">Kategori</label>
+              <select id="customDishCat">
+                <option value="Pasta">Pasta</option>
+                <option value="Kyckling">Kyckling</option>
+                <option value="Kött & Färs">Kött & Färs</option>
+                <option value="Fisk & Skaldjur">Fisk & Skaldjur</option>
+                <option value="Husmanskost">Husmanskost</option>
+                <option value="Vegetariskt">Vegetariskt</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
+            <button class="btn-secondary btn-sm" id="autoIngredientsBtn">✨ Auto-fyll ingredienser från namnet</button>
+            <button class="btn-secondary btn-sm" id="addCustomIngRowBtn">+ Lägg till ingrediensrad</button>
+          </div>
+
+          <div id="customIngRows"></div>
+
+          <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
+            <button class="btn-primary btn-sm" id="saveAndPinCustomBtn">Lägg in i 14-dagarsmenyn</button>
+            <button class="btn-secondary btn-sm" id="saveCustomOnlyBtn">Spara i mina favoriter</button>
+          </div>
+        </div>
+
+        <div id="savedCustomListWrap" style="margin-top:12px; padding-top:10px; border-top:1px solid var(--border);" class="hidden">
+          <label class="field-label">Dina sparade rätter (klicka för att lägga in i menyn):</label>
+          <div id="savedCustomChips" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">
+          <span>2. Generera 14 dagars matsedel</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 12px;">
+          <div>
+            <label class="field-label">Minst antal pastarätter (0–14)</label>
+            <input type="number" id="minPastaInput" min="0" max="14" value="3" />
+          </div>
+          <div>
+            <label class="field-label">Antal portioner per rätt (skalar inköpslistan)</label>
+            <select id="portionsSelect">
+              <option value="2">2 portioner</option>
+              <option value="4" selected>4 portioner</option>
+              <option value="6">6 portioner</option>
+              <option value="8">8 portioner</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 12px;">
+          <label class="field-label">Kategorier att slumpa från</label>
+          <div class="chips" id="categoryChips"></div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+          <label class="field-label">Uteslut ingredienser (komma-separerat, t.ex. "svamp, räkor")</label>
+          <input type="text" id="excludeInput" placeholder="Lämna tomt om allt går bra..." />
+        </div>
+
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="generatePlanBtn" style="flex:1; min-width:200px;">
+            🎲 Generera 14 dagars matsedel
+          </button>
+          <button class="btn-secondary" id="unlockAllBtn">Lås upp alla</button>
+        </div>
+      </div>
+
+      <div id="mealPlanContainer"></div>
+    </section>
+
+    <!-- TAB 2: INKÖPSLISTA -->
+    <section id="view-shopping" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Inköpslista</span>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn-secondary btn-sm" id="wakeLockBtn">☀️ Håll skärm vaken: Av</button>
+            <button class="btn-secondary btn-sm" id="copyListBtn">📋 Kopiera</button>
+          </div>
+        </div>
+
+        <div class="sub-tabs">
+          <button class="sub-tab active" id="subTabCombined">Samlad (Butiksordning)</button>
+          <button class="sub-tab" id="subTabPerDish">Per maträtt (Dag 1–14)</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-muted);">
+          <span id="shopProgressText">0 av 0 varor klara</span>
+          <span id="shopPortionsBadge">4 portioner</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-bar" id="shopProgressBar" style="width:0%"></div>
+        </div>
+
+        <!-- Lägg till extra vara -->
+        <div style="display:grid; grid-template-columns: 2fr 1.2fr auto; gap:6px; margin-bottom:14px;">
+          <input type="text" id="extraItemInput" placeholder="Lägg till extra vara (t.ex. Kaffe, Mjölk)..." />
+          <select id="extraItemDept">
+            <option value="Övrigt">Övrigt</option>
+            <option value="Frukt & Grönt">Frukt & Grönt</option>
+            <option value="Mejeri & Ägg">Mejeri & Ägg</option>
+            <option value="Kött, Fisk & Veg">Kött, Fisk & Veg</option>
+            <option value="Bröd & Frys">Bröd & Frys</option>
+            <option value="Skafferi & Pasta">Skafferi & Pasta</option>
+            <option value="Kryddor & Såser">Kryddor & Såser</option>
+          </select>
+          <button class="btn-primary btn-sm" id="addExtraItemBtn">+ Lägg till</button>
+        </div>
+
+        <div id="shoppingListContent"></div>
+
+        <div style="margin-top:18px; padding-top:14px; border-top:1px solid var(--border); display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn-primary" id="completeTripBtn" style="flex:1;">
+            ✅ Slutför handling & spara i historik
+          </button>
+          <button class="btn-secondary" id="uncheckAllBtn">Nollställ bockar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: HISTORIK -->
+    <section id="view-history" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>Inköpshistorik & tidigare menyer</span>
+        </div>
+        <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+          Sök på valfri vara eller maträtt du köpt tidigare och klicka för att lägga tillbaka i dagens lista.
+        </p>
+        <input type="text" id="historySearchInput" placeholder="Sök i historiken (t.ex. parmesan, tacos, lax)..." />
+      </div>
+
+      <div id="historyListContainer"></div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="plan">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+      <span>Matsedel (14d)</span>
+    </button>
+    <button class="nav-btn" data-tab="shopping">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <span id="navShopLabel">Inköpslista</span>
+    </button>
+    <button class="nav-btn" data-tab="history">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      <span>Historik</span>
+    </button>
+  </nav>
+
+  <!-- MODAL: REDIGERA DAGENS RÄTT -->
+  <div class="modal-backdrop" id="editDayModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span id="editDayModalTitle">Redigera dag</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('editDayModal')">✕</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Maträtt</label>
+        <input type="text" id="editDayTitleInput" />
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Ingredienser (grundmängd för 4 portioner)</label>
+        <div id="editDayIngList"></div>
+        <button class="btn-secondary btn-sm" id="editDayAddIngBtn" style="margin-top:6px;">+ Lägg till ingrediens</button>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+        <button class="btn-secondary" onclick="closeModal('editDayModal')">Avbryt</button>
+        <button class="btn-primary" id="saveEditDayBtn">Spara ändringar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTALLERA APP -->
+  <div class="modal-backdrop" id="installModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>Installera Veckomenyn 14 på mobilen</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('installModal')">✕</button>
+      </div>
+      <div id="nativeInstallWrap" class="hidden" style="margin-bottom:14px;">
+        <button class="btn-primary" id="triggerNativeInstallBtn" style="width:100%;">
+          📲 Installera appen direkt nu
+        </button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+        Lägg till sidan på telefonens hemskärm så öppnas den i helskärm utan webbläsarfält och sparar all din historik lokalt:
+      </p>
+      <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; margin-bottom:10px; font-size:13px;">
+        <strong>Android (Chrome):</strong><br/>
+        1. Tryck på de tre prickarna (<strong>⋮</strong>) uppe till höger.<br/>
+        2. Välj <strong>Lägg till på startskärmen</strong> eller <strong>Installera app</strong>.
+      </div>
+      <div style="background:var(--bg); border:1px solid var(--border); border-radius:10px; padding:12px; font-size:13px;">
+        <strong>iPhone (Safari):</strong><br/>
+        1. Tryck på <strong>Dela-ikonen</strong> längst ner i Safari.<br/>
+        2. Scrolla ner och välj <strong>Lägg till på hemskärmen</strong>.
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: INSTÄLLNINGAR & BACKUP -->
+  <div class="modal-backdrop" id="settingsModal">
+    <div class="modal-box">
+      <div class="card-title">
+        <span>Backup & Datahantering</span>
+        <button class="btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+        All data (matsedel, egna favoriter, avbockade varor och historik) sparas automatiskt i telefonen. Här kan du ta en säkerhetskopia.
+      </p>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <button class="btn-primary" id="exportBackupBtn">⬇️ Ladda ner backup (.json)</button>
+        <label class="btn-secondary" style="text-align:center; cursor:pointer;">
+          ⬆️ Återställ från backup (.json)
+          <input type="file" id="importBackupInput" accept=".json" style="display:none;" />
+        </label>
+        <button class="btn-danger" id="resetAllDataBtn">🗑️ Rensa all lagrad data</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // 1. PWA MANIFEST & DYNAMISK IKON
+    // =========================================================================
+    (function setupPWA() {
+      try {
+        const createIcon = (size) => {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          const r = size * 0.22;
+          ctx.fillStyle = '#0f172a';
+          ctx.fillRect(0, 0, size, size);
+
+          const grad = ctx.createLinearGradient(0, 0, size, size);
+          grad.addColorStop(0, '#10b981');
+          grad.addColorStop(1, '#059669');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.roundRect(size * 0.08, size * 0.08, size * 0.84, size * 0.84, r);
+          ctx.fill();
+
+          ctx.fillStyle = '#ffffff';
+          ctx.font = `800 ${Math.round(size * 0.34)}px sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('14D', size / 2, size * 0.48);
+
+          ctx.font = `600 ${Math.round(size * 0.11)}px sans-serif`;
+          ctx.fillText('MATSEDEL', size / 2, size * 0.74);
+          return canvas.toDataURL('image/png');
+        };
+
+        const icon192 = createIcon(192);
+        const icon512 = createIcon(512);
+
+        const appleIcon = document.createElement('link');
+        appleIcon.rel = 'apple-touch-icon';
+        appleIcon.href = icon192;
+        document.head.appendChild(appleIcon);
+
+        const favIcon = document.createElement('link');
+        favIcon.rel = 'icon';
+        favIcon.type = 'image/png';
+        favIcon.href = icon192;
+        document.head.appendChild(favIcon);
+
+        const manifest = {
+          name: 'Veckomenyn 14 – Matsedel & Inköp',
+          short_name: 'Veckomenyn 14',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#0b1120',
+          theme_color: '#0f172a',
+          icons: [
+            { src: icon192, sizes: '192x192', type: 'image/png' },
+            { src: icon512, sizes: '512x512', type: 'image/png' }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+        const manifestLink = document.createElement('link');
+        manifestLink.rel = 'manifest';
+        manifestLink.href = URL.createObjectURL(blob);
+        document.head.appendChild(manifestLink);
+      } catch (e) {
+        console.warn('PWA setup skipped:', e);
+      }
+    })();
+
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      document.getElementById('nativeInstallWrap').classList.remove('hidden');
+    });
+
+    // =========================================================================
+    // 2. RECEPTDATABAS (GRUNDMÄNGDER FÖR 4 PORTIONER)
+    // =========================================================================
+    const DEPARTMENTS = [
+      'Frukt & Grönt',
+      'Mejeri & Ägg',
+      'Kött, Fisk & Veg',
+      'Bröd & Frys',
+      'Skafferi & Pasta',
+      'Kryddor & Såser',
+      'Övrigt'
+    ];
+
+    const ALL_CATEGORIES = [
+      'Pasta',
+      'Kyckling',
+      'Kött & Färs',
+      'Fisk & Skaldjur',
+      'Husmanskost',
+      'Vegetariskt'
+    ];
+
+    const BASE_RECIPES = [
+      // PASTA
+      {
+        id: 'p1',
+        title: 'Spaghetti Bolognese',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Spaghetti', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Morot', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomatpuré', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Parmesanost', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ]
+      },
+      {
+        id: 'p2',
+        title: 'Krämig kycklingpasta med soltorkade tomater',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Pennepasta', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Soltorkade tomater', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
+          { name: 'Färsk spenat', amount: 70, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Kycklingfond', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'p3',
+        title: 'Pasta Carbonara',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Spaghetti', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Bacon', amount: 280, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Ägg', amount: 4, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Parmesanost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Vispgrädde', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Svartpeppar', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'p4',
+        title: 'Lasagne al forno',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Lasagneplattor', amount: 250, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Mjölk', amount: 5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' }
+        ]
+      },
+      {
+        id: 'p5',
+        title: 'Krämig laxpasta med spenat & citron',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Laxfilé', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tagliatelle', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Färsk spenat', amount: 70, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Fiskbuljongtärning', amount: 1, unit: 'st', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'p6',
+        title: 'Pestopasta med mozzarella & körsbärstomater',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Fusilli pasta', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Grön pesto', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' },
+          { name: 'Mozzarella', amount: 2, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Körsbärstomater', amount: 250, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Ruccola', amount: 65, unit: 'g', dept: 'Frukt & Grönt' }
+        ]
+      },
+      {
+        id: 'p7',
+        title: 'Oxfilé- eller biffpasta med champinjoner',
+        category: 'Pasta',
+        ingredients: [
+          { name: 'Lövbiff eller ryggbiff', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tagliatelle', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Färska champinjoner', amount: 200, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Oxond / kalvfond', amount: 1.5, unit: 'msk', dept: 'Kryddor & Såser' }
+        ]
+      },
+
+      // KYCKLING
+      {
+        id: 'k1',
+        title: 'Kycklingfajitas med tortillabröd',
+        category: 'Kyckling',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Paprika', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Fajita kryddmix', amount: 1, unit: 'påse', dept: 'Kryddor & Såser' },
+          { name: 'Gräddfil', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ]
+      },
+      {
+        id: 'k2',
+        title: 'Ugnsrostad kyckling med klyftpotatis & bearnaise',
+        category: 'Kyckling',
+        ingredients: [
+          { name: 'Kycklinginnerfilé', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Fast potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Bearnaisesås', amount: 1, unit: 'burk', dept: 'Mejeri & Ägg' },
+          { name: 'Broccoli', amount: 250, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Olivolja', amount: 2, unit: 'msk', dept: 'Skafferi & Pasta' }
+        ]
+      },
+      {
+        id: 'k3',
+        title: 'Krämig currykyckling med ris',
+        category: 'Kyckling',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Äpple', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Curry', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'k4',
+        title: 'Kycklingwok med äggnudlar & grönsaker',
+        category: 'Kyckling',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Äggnudlar', amount: 250, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Wokgrönsaker', amount: 400, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Japansk soja', amount: 3, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Sweet chilisås', amount: 0.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ]
+      },
+
+      // KÖTT & FÄRS
+      {
+        id: 'm1',
+        title: 'Klassiska fredagstacos',
+        category: 'Kött & Färs',
+        ingredients: [
+          { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Tacokrydda', amount: 1, unit: 'påse', dept: 'Kryddor & Såser' },
+          { name: 'Tacosås', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' },
+          { name: 'Majs', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
+          { name: 'Gurka', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomater', amount: 3, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gräddfil', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ]
+      },
+      {
+        id: 'm2',
+        title: 'Hemgjorda smashburgare med briochebröd',
+        category: 'Kött & Färs',
+        ingredients: [
+          { name: 'Högrevsfärs', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Brioche hamburgerbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Cheddarost skivor', amount: 8, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Hamburgerdressing', amount: 1, unit: 'flaska', dept: 'Kryddor & Såser' },
+          { name: 'Pommes frites', amount: 750, unit: 'g', dept: 'Bröd & Frys' }
+        ]
+      },
+      {
+        id: 'm3',
+        title: 'Chili con carne med ris',
+        category: 'Kött & Färs',
+        ingredients: [
+          { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Vita bönor i tomatsås', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
+          { name: 'Kidneybönor', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' }
+        ]
+      },
+      {
+        id: 'm4',
+        title: 'Pannbiff med stekt lök & kokt potatis',
+        category: 'Kött & Färs',
+        ingredients: [
+          { name: 'Blandfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Gul lök', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Ströbröd', amount: 0.5, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' }
+        ]
+      },
+
+      // FISK & SKALDJUR
+      {
+        id: 'f1',
+        title: 'Ugnsbakad lax med citron, dill & potatis',
+        category: 'Fisk & Skaldjur',
+        ingredients: [
+          { name: 'Laxfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Färsk dill', amount: 1, unit: 'kruka', dept: 'Frukt & Grönt' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Gröna ärtor', amount: 200, unit: 'g', dept: 'Bröd & Frys' }
+        ]
+      },
+      {
+        id: 'f2',
+        title: 'Fiskpinnar med potatismos & remouladsås',
+        category: 'Fisk & Skaldjur',
+        ingredients: [
+          { name: 'Fiskpinnar', amount: 1, unit: 'förp', dept: 'Bröd & Frys' },
+          { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Mjölk', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' },
+          { name: 'Remouladsås', amount: 1, unit: 'tub', dept: 'Kryddor & Såser' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ]
+      },
+      {
+        id: 'f3',
+        title: 'Krämig fiskgryta med torsk & saffran',
+        category: 'Fisk & Skaldjur',
+        ingredients: [
+          { name: 'Torskfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Potatis', amount: 600, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Morot', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Saffran', amount: 0.5, unit: 'g', dept: 'Kryddor & Såser' },
+          { name: 'Fiskbuljongtärning', amount: 1, unit: 'st', dept: 'Kryddor & Såser' }
+        ]
+      },
+
+      // HUSMANSKOST
+      {
+        id: 'h1',
+        title: 'Korvstroganoff med ris',
+        category: 'Husmanskost',
+        ingredients: [
+          { name: 'Falukorv', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomatpuré', amount: 3, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Dijonsenap', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'h2',
+        title: 'Köttbullar med potatismos, gräddsås & lingon',
+        category: 'Husmanskost',
+        ingredients: [
+          { name: 'Köttbullar', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Mjölk', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' },
+          { name: 'Inlagd gurka', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'h3',
+        title: 'Stekt falukorv med stuvade makaroner',
+        category: 'Husmanskost',
+        ingredients: [
+          { name: 'Falukorv', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Idealmakaroner', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Mjölk', amount: 8, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Smör', amount: 1, unit: 'msk', dept: 'Mejeri & Ägg' },
+          { name: 'Ketchup', amount: 1, unit: 'flaska', dept: 'Kryddor & Såser' }
+        ]
+      },
+      {
+        id: 'h4',
+        title: 'Ugnspannkaka med fläsk & lingonsylt',
+        category: 'Husmanskost',
+        ingredients: [
+          { name: 'Rimmat sidfläsk eller bacon', amount: 280, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Ägg', amount: 4, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Mjölk', amount: 8, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Vetemjöl', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Lingonsylt', amount: 1.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ]
+      },
+
+      // VEGETARISKT
+      {
+        id: 'v1',
+        title: 'Halloumistroganoff med ris',
+        category: 'Vegetariskt',
+        ingredients: [
+          { name: 'Halloumi', amount: 400, unit: 'g', dept: 'Mejeri & Ägg' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ]
+      },
+      {
+        id: 'v2',
+        title: 'Krämig linssoppa med vitlöksbröd',
+        category: 'Vegetariskt',
+        ingredients: [
+          { name: 'Röda linser', amount: 3, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Kokosmjölk', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Morot', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vitlöksbröd', amount: 1, unit: 'förp', dept: 'Bröd & Frys' }
+        ]
+      },
+      {
+        id: 'v3',
+        title: 'Halloumiburgare med sötpotatispommes',
+        category: 'Vegetariskt',
+        ingredients: [
+          { name: 'Halloumi', amount: 400, unit: 'g', dept: 'Mejeri & Ägg' },
+          { name: 'Hamburgerbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Sötpotatispommes', amount: 600, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Avokado', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE & LOKAL SPARNING
+    // =========================================================================
+    const STORAGE_KEY = 'veckomenyn14_state_v2';
+
+    let state = {
+      plan: [], // 14 objects: { day, id, title, category, locked, ingredients: [] }
+      portions: 4,
+      minPasta: 3,
+      selectedCategories: [...ALL_CATEGORIES],
+      excludedText: '',
+      customRecipes: [],
+      extraItems: [], // { id, name, dept }
+      checkedMap: {}, // key -> boolean
+      history: [] // { id, date, label, portions, items: [{name, amountText, dept}], meals: [title] }
+    };
+
+    let activeSubTab = 'combined'; // 'combined' | 'perDish'
+    let expandedDays = {};
+    let editingDayIndex = null;
+    let wakeLock = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.error('Kunde inte spara till localStorage:', e);
+      }
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...state, ...parsed };
+        }
+      } catch (e) {
+        console.error('Fel vid inläsning:', e);
+      }
+      if (!state.plan || state.plan.length !== 14) {
+        generate14DayPlan(true);
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.style.display = 'block';
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        el.style.display = 'none';
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 4. SMART INGREDIENS-GENERATOR FÖR EGNA RÄTTER
+    // =========================================================================
+    function suggestIngredientsFromName(dishName, category) {
+      const lower = dishName.toLowerCase();
+      const list = [];
+
+      const add = (name, amount, unit, dept) => {
+        if (!list.some((x) => x.name.toLowerCase() === name.toLowerCase())) {
+          list.push({ name, amount, unit, dept });
+        }
+      };
+
+      if (lower.includes('pasta') || lower.includes('spaghetti') || lower.includes('makaron') || lower.includes('tagliatelle') || category === 'Pasta') {
+        add('Pasta', 400, 'g', 'Skafferi & Pasta');
+      }
+      if (lower.includes('ris') || lower.includes('gryta') || lower.includes('stroganoff') || lower.includes('wok')) {
+        add('Jasminris', 4, 'dl', 'Skafferi & Pasta');
+      }
+      if (lower.includes('potatis') || lower.includes('biff') || lower.includes('köttbull')) {
+        add('Potatis', 900, 'g', 'Frukt & Grönt');
+      }
+      if (lower.includes('kyckling')) {
+        add('Kycklingfilé', 500, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('färs') || lower.includes('bolognese') || lower.includes('taco') || lower.includes('burgare')) {
+        add('Nötfärs', 500, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('lax')) {
+        add('Laxfilé', 500, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('torsk') || lower.includes('fisk')) {
+        add('Torskfilé', 500, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('korv') || lower.includes('falukorv')) {
+        add('Falukorv', 550, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('bacon')) {
+        add('Bacon', 280, 'g', 'Kött, Fisk & Veg');
+      }
+      if (lower.includes('halloumi')) {
+        add('Halloumi', 400, 'g', 'Mejeri & Ägg');
+      }
+      if (lower.includes('grädde') || lower.includes('krämig') || lower.includes('sås')) {
+        add('Vispgrädde', 2.5, 'dl', 'Mejeri & Ägg');
+      }
+      if (lower.includes('tomat') || lower.includes('bolognese')) {
+        add('Krossade tomater', 1, 'förp', 'Skafferi & Pasta');
+      }
+      if (lower.includes('taco')) {
+        add('Tortillabröd', 8, 'st', 'Bröd & Frys');
+        add('Tacokrydda', 1, 'påse', 'Kryddor & Såser');
+        add('Riven ost', 2, 'dl', 'Mejeri & Ägg');
+      }
+      if (lower.includes('pizza')) {
+        add('Pizzadeg / kit', 1, 'förp', 'Mejeri & Ägg');
+        add('Riven ost', 3, 'dl', 'Mejeri & Ägg');
+        add('Tomatsås', 1, 'burk', 'Skafferi & Pasta');
+      }
+      if (lower.includes('pannkak')) {
+        add('Ägg', 4, 'st', 'Mejeri & Ägg');
+        add('Mjölk', 8, 'dl', 'Mejeri & Ägg');
+        add('Vetemjöl', 4, 'dl', 'Skafferi & Pasta');
+      }
+
+      if (list.length === 0) {
+        add('Gul lök', 1, 'st', 'Frukt & Grönt');
+        add('Valfri huvudråvara', 500, 'g', 'Kött, Fisk & Veg');
+        add('Valfritt tillbehör', 400, 'g', 'Skafferi & Pasta');
+      } else {
+        add('Gul lök', 1, 'st', 'Frukt & Grönt');
+      }
+
+      return list;
+    }
+
+    // =========================================================================
+    // 5. GENERATOR FÖR 14 DAGAR
+    // =========================================================================
+    function getExcludedWords() {
+      return state.excludedText
+        .split(',')
+        .map((w) => w.trim().toLowerCase())
+        .filter(Boolean);
+    }
+
+    function getAllAvailableRecipes() {
+      const excluded = getExcludedWords();
+      const combined = [...state.customRecipes, ...BASE_RECIPES];
+      return combined.filter((r) => {
+        if (!state.selectedCategories.includes(r.category)) return false;
+        if (excluded.length > 0) {
+          const hasExcluded = r.ingredients.some((ing) =>
+            excluded.some((ex) => ing.name.toLowerCase().includes(ex))
+          );
+          if (hasExcluded) return false;
+        }
+        return true;
+      });
+    }
+
+    function pickRandom(arr, usedIds) {
+      const fresh = arr.filter((r) => !usedIds.has(r.id));
+      const pool = fresh.length > 0 ? fresh : arr;
+      if (pool.length === 0) return null;
+      return pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    function generate14DayPlan(silent = false) {
+      const pool = getAllAvailableRecipes();
+      if (pool.length === 0) {
+        showToast('Inga rätter matchar dina filter – bocka i fler kategorier!');
+        return;
+      }
+
+      const oldPlan = state.plan || [];
+      const newPlan = new Array(14).fill(null);
+      const usedIds = new Set();
+
+      // Behåll låsta dagar
+      for (let i = 0; i < 14; i++) {
+        if (oldPlan[i] && oldPlan[i].locked) {
+          newPlan[i] = JSON.parse(JSON.stringify(oldPlan[i]));
+          usedIds.add(oldPlan[i].id);
+        }
+      }
+
+      // Räkna befintliga pastarätter
+      let pastaCount = newPlan.filter((d) => d && d.category === 'Pasta').length;
+      const pastaPool = pool.filter((r) => r.category === 'Pasta');
+
+      // Fyll upp till minst antal önskade pastarätter
+      const openIndices = [];
+      for (let i = 0; i < 14; i++) {
+        if (!newPlan[i]) openIndices.push(i);
+      }
+      // Blanda öppna platser
+      openIndices.sort(() => Math.random() - 0.5);
+
+      for (const idx of openIndices) {
+        if (pastaCount < state.minPasta && pastaPool.length > 0) {
+          const picked = pickRandom(pastaPool, usedIds);
+          if (picked) {
+            newPlan[idx] = {
+              day: idx + 1,
+              id: picked.id,
+              title: picked.title,
+              category: picked.category,
+              locked: false,
+              ingredients: JSON.parse(JSON.stringify(picked.ingredients))
+            };
+            usedIds.add(picked.id);
+            pastaCount++;
+          }
+        }
+      }
+
+      // Fyll resterande dagar (undvik samma kategori två dagar i rad om möjligt)
+      for (let i = 0; i < 14; i++) {
+        if (newPlan[i]) {
+          newPlan[i].day = i + 1;
+          continue;
+        }
+        const prevCat = i > 0 && newPlan[i - 1] ? newPlan[i - 1].category : null;
+        const variedPool = pool.filter((r) => r.category !== prevCat);
+        const picked = pickRandom(variedPool.length > 0 ? variedPool : pool, usedIds) || pool[0];
+
+        newPlan[i] = {
+          day: i + 1,
+          id: picked.id,
+          title: picked.title,
+          category: picked.category,
+          locked: false,
+          ingredients: JSON.parse(JSON.stringify(picked.ingredients))
+        };
+        usedIds.add(picked.id);
+      }
+
+      state.plan = newPlan;
+      saveState();
+      renderPlan();
+      renderShoppingList();
+      if (!silent) showToast('Ny 14-dagars matsedel skapad!');
+    }
+
+    function swapSingleDay(index) {
+      const pool = getAllAvailableRecipes();
+      if (pool.length === 0) return;
+      const currentId = state.plan[index].id;
+      const candidates = pool.filter((r) => r.id !== currentId);
+      const picked = candidates.length > 0
+        ? candidates[Math.floor(Math.random() * candidates.length)]
+        : pool[0];
+
+      state.plan[index] = {
+        day: index + 1,
+        id: picked.id,
+        title: picked.title,
+        category: picked.category,
+        locked: state.plan[index].locked,
+        ingredients: JSON.parse(JSON.stringify(picked.ingredients))
+      };
+      saveState();
+      renderPlan();
+      renderShoppingList();
+      showToast(`Bytte Dag ${index + 1} till ${picked.title}`);
+    }
+
+    function pinRecipeToPlan(recipe) {
+      if (!state.plan || state.plan.length !== 14) generate14DayPlan(true);
+      let targetIdx = state.plan.findIndex((d) => !d.locked && d.id !== recipe.id);
+      if (targetIdx === -1) targetIdx = 0;
+
+      state.plan[targetIdx] = {
+        day: targetIdx + 1,
+        id: recipe.id,
+        title: recipe.title,
+        category: recipe.category,
+        locked: true,
+        ingredients: JSON.parse(JSON.stringify(recipe.ingredients))
+      };
+      saveState();
+      renderPlan();
+      renderShoppingList();
+      showToast(`"${recipe.title}" inlagd & låst på Dag ${targetIdx + 1}`);
+    }
+
+    // =========================================================================
+    // 6. INKÖPSLISTA & SAMMANSLAGNING
+    // =========================================================================
+    function formatScaledAmount(baseAmount, unit) {
+      const factor = state.portions / 4;
+      const scaled = Math.round(baseAmount * factor * 10) / 10;
+      return `${scaled} ${unit}`.trim();
+    }
+
+    function getCombinedShoppingItems() {
+      const map = new Map();
+      const factor = state.portions / 4;
+
+      state.plan.forEach((dayObj) => {
+        (dayObj.ingredients || []).forEach((ing) => {
+          const normName = ing.name.trim().toLowerCase();
+          const normUnit = (ing.unit || '').trim().toLowerCase();
+          const key = `${normName}__${normUnit}`;
+          const scaledAmt = Math.round((Number(ing.amount) || 0) * factor * 10) / 10;
+
+          if (map.has(key)) {
+            const existing = map.get(key);
+            existing.amount = Math.round((existing.amount + scaledAmt) * 10) / 10;
+            if (!existing.days.includes(dayObj.day)) existing.days.push(dayObj.day);
+          } else {
+            map.set(key, {
+              key,
+              name: ing.name.trim(),
+              amount: scaledAmt,
+              unit: ing.unit || '',
+              dept: ing.dept || 'Övrigt',
+              days: [dayObj.day],
+              isExtra: false
+            });
+          }
+        });
+      });
+
+      state.extraItems.forEach((extra) => {
+        const key = `extra_${extra.id}`;
+        map.set(key, {
+          key,
+          extraId: extra.id,
+          name: extra.name,
+          amount: null,
+          unit: '',
+          dept: extra.dept || 'Övrigt',
+          days: [],
+          isExtra: true
+        });
+      });
+
+      return Array.from(map.values());
+    }
+
+    // =========================================================================
+    // 7. RENDERING AV UI
+    // =========================================================================
+    function renderCategoryChips() {
+      const wrap = document.getElementById('categoryChips');
+      wrap.innerHTML = ALL_CATEGORIES.map((cat) => {
+        const active = state.selectedCategories.includes(cat);
+        return `<span class="chip ${active ? 'active' : ''}" data-cat="${cat}">${cat}</span>`;
+      }).join('');
+
+      wrap.querySelectorAll('.chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const cat = chip.dataset.cat;
+          if (state.selectedCategories.includes(cat)) {
+            if (state.selectedCategories.length > 1) {
+              state.selectedCategories = state.selectedCategories.filter((c) => c !== cat);
+            }
+          } else {
+            state.selectedCategories.push(cat);
+          }
+          saveState();
+          renderCategoryChips();
+        });
+      });
+    }
+
+    function renderSavedCustomRecipes() {
+      const wrap = document.getElementById('savedCustomListWrap');
+      const chips = document.getElementById('savedCustomChips');
+      if (!state.customRecipes || state.customRecipes.length === 0) {
+        wrap.classList.add('hidden');
+        return;
+      }
+      wrap.classList.remove('hidden');
+      chips.innerHTML = state.customRecipes.map((r, idx) => `
+        <span class="chip active" style="display:inline-flex; align-items:center; gap:6px;">
+          <span onclick="pinSavedCustom(${idx})">+ ${escapeHtml(r.title)}</span>
+          <span onclick="deleteSavedCustom(${idx})" style="color:#fca5a5; margin-left:2px;">✕</span>
+        </span>
+      `).join('');
+    }
+
+    window.pinSavedCustom = (idx) => {
+      const r = state.customRecipes[idx];
+      if (r) pinRecipeToPlan(r);
+    };
+
+    window.deleteSavedCustom = (idx) => {
+      state.customRecipes.splice(idx, 1);
+      saveState();
+      renderSavedCustomRecipes();
+    };
+
+    function renderPlan() {
+      const container = document.getElementById('mealPlanContainer');
+      document.getElementById('portionsSelect').value = String(state.portions);
+      document.getElementById('minPastaInput').value = state.minPasta;
+      document.getElementById('excludeInput').value = state.excludedText;
+      document.getElementById('headerSubtitle').textContent = `14 dagar • ${state.portions} portioner/rätt`;
+
+      let html = '';
+      state.plan.forEach((item, idx) => {
+        if (idx === 0) html += `<div class="week-heading">Vecka 1 (Dag 1–7)</div>`;
+        if (idx === 7) html += `<div class="week-heading">Vecka 2 (Dag 8–14)</div>`;
+
+        const isOpen = !!expandedDays[idx];
+        const ingPills = (item.ingredients || [])
+          .map((ing) => `<span class="ing-pill">${escapeHtml(ing.name)} (${formatScaledAmount(ing.amount, ing.unit)})</span>`)
+          .join('');
+
+        html += `
+          <div class="day-card ${item.locked ? 'locked' : ''}">
+            <div class="day-top">
+              <div class="day-info" onclick="toggleExpandDay(${idx})" style="cursor:pointer;">
+                <div class="day-meta">
+                  <span class="day-num">Dag ${item.day}</span>
+                  <span class="cat-tag">${escapeHtml(item.category)}</span>
+                </div>
+                <div class="day-title">${escapeHtml(item.title)}</div>
+              </div>
+              <div class="day-actions">
+                <button class="btn-ghost btn-sm" onclick="toggleExpandDay(${idx})" title="Visa ingredienser">
+                  ${isOpen ? '▲' : '🛒'}
+                </button>
+                <button class="btn-ghost btn-sm" onclick="openEditDay(${idx})" title="Redigera rätt">✏️</button>
+                <button class="btn-ghost btn-sm" onclick="toggleLockDay(${idx})" title="Lås/lås upp">
+                  ${item.locked ? '🔒' : '🔓'}
+                </button>
+                <button class="btn-ghost btn-sm" onclick="swapSingleDay(${idx})" title="Slumpa ny rätt">🔄</button>
+              </div>
+            </div>
+            ${isOpen ? `
+              <div class="day-ingredients">
+                <div class="ing-pill-list">${ingPills}</div>
+                <button class="btn-secondary btn-sm" onclick="openEditDay(${idx})">Redigera ingredienser</button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    window.toggleExpandDay = (idx) => {
+      expandedDays[idx] = !expandedDays[idx];
+      renderPlan();
+    };
+
+    window.toggleLockDay = (idx) => {
+      state.plan[idx].locked = !state.plan[idx].locked;
+      saveState();
+      renderPlan();
+    };
+
+    window.swapSingleDay = swapSingleDay;
+
+    function renderShoppingList() {
+      const items = getCombinedShoppingItems();
+      const total = items.length;
+      const done = items.filter((i) => !!state.checkedMap[i.key]).length;
+      const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
+      document.getElementById('shopProgressText').textContent = `${done} av ${total} varor klara`;
+      document.getElementById('shopPortionsBadge').textContent = `${state.portions} portioner`;
+      document.getElementById('shopProgressBar').style.width = `${pct}%`;
+      document.getElementById('navShopLabel').textContent = total > 0 ? `Inköp (${total - done})` : 'Inköpslista';
+
+      const container = document.getElementById('shoppingListContent');
+
+      if (activeSubTab === 'combined') {
+        let html = '';
+        DEPARTMENTS.forEach((dept) => {
+          const deptItems = items.filter((i) => i.dept === dept);
+          if (deptItems.length === 0) return;
+
+          html += `<div class="dept-title">${dept}</div>`;
+          deptItems.forEach((item) => {
+            const checked = !!state.checkedMap[item.key];
+            const amtText = item.isExtra ? 'Extra' : `${item.amount} ${item.unit}`.trim();
+            const dayHint = item.days && item.days.length > 0 ? `Dag ${item.days.join(', ')}` : 'Övrigt inköp';
+            html += `
+              <div class="shop-item ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${encodeURIComponent(item.key)}')">
+                <div class="shop-left">
+                  <div class="checkbox-box">${checked ? '✓' : ''}</div>
+                  <div>
+                    <div style="font-weight:600; font-size:14px;" class="shop-name">${escapeHtml(item.name)}</div>
+                    <div style="font-size:11px; color:var(--text-muted);">${dayHint}</div>
+                  </div>
+                </div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span class="shop-amount">${escapeHtml(amtText)}</span>
+                  ${item.isExtra ? `<button class="btn-ghost btn-sm" onclick="event.stopPropagation(); removeExtraItem('${item.extraId}')">✕</button>` : ''}
+                </div>
+              </div>
+            `;
+          });
+        });
+        container.innerHTML = html || '<p style="color:var(--text-muted);">Inga varor i listan ännu.</p>';
+      } else {
+        // Per maträtt (Dag 1–14)
+        let html = '';
+        state.plan.forEach((dayObj) => {
+          html += `<div class="dept-title">Dag ${dayObj.day}: ${escapeHtml(dayObj.title)}</div>`;
+          (dayObj.ingredients || []).forEach((ing) => {
+            const key = `${ing.name.trim().toLowerCase()}__${(ing.unit || '').trim().toLowerCase()}`;
+            const checked = !!state.checkedMap[key];
+            const amtText = formatScaledAmount(ing.amount, ing.unit);
+            html += `
+              <div class="shop-item ${checked ? 'checked' : ''}" onclick="toggleShopCheck('${encodeURIComponent(key)}')">
+                <div class="shop-left">
+                  <div class="checkbox-box">${checked ? '✓' : ''}</div>
+                  <div class="shop-name" style="font-size:14px; font-weight:600;">${escapeHtml(ing.name)}</div>
+                </div>
+                <span class="shop-amount">${escapeHtml(amtText)}</span>
+              </div>
+            `;
+          });
+        });
+        container.innerHTML = html;
+      }
+    }
+
+    window.toggleShopCheck = (encodedKey) => {
+      const key = decodeURIComponent(encodedKey);
+      state.checkedMap[key] = !state.checkedMap[key];
+      saveState();
+      renderShoppingList();
+    };
+
+    window.removeExtraItem = (id) => {
+      state.extraItems = state.extraItems.filter((x) => x.id !== id);
+      saveState();
+      renderShoppingList();
+    };
+
+    function renderHistory() {
+      const container = document.getElementById('historyListContainer');
+      const query = document.getElementById('historySearchInput').value.trim().toLowerCase();
+
+      if (!state.history || state.history.length === 0) {
+        container.innerHTML = `
+          <div class="card" style="text-align:center; color:var(--text-muted);">
+            Ingen sparad inköpshistorik ännu. När du handlat klart klickar du på <strong>"Slutför handling & spara i historik"</strong> i inköpslistan.
+          </div>
+        `;
+        return;
+      }
+
+      const filtered = state.history.filter((entry) => {
+        if (!query) return true;
+        const inLabel = (entry.label || '').toLowerCase().includes(query);
+        const inItems = (entry.items || []).some((it) => it.name.toLowerCase().includes(query));
+        const inMeals = (entry.meals || []).some((m) => m.title.toLowerCase().includes(query));
+        return inLabel || inItems || inMeals;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="color:var(--text-muted);">Inga träffar på "${escapeHtml(query)}".</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((entry) => {
+        const itemChips = (entry.items || []).map((it) => `
+          <span class="chip" onclick="reAddHistoryItem('${escapeAttr(it.name)}', '${escapeAttr(it.dept || 'Övrigt')}')" title="Lägg till i dagens inköpslista">
+            + ${escapeHtml(it.name)} (${escapeHtml(it.amountText || '')})
+          </span>
+        `).join('');
+
+        const mealList = (entry.meals || []).map((m, i) => `Dag ${i + 1}: ${escapeHtml(m.title)}`).join(' • ');
+
+        return `
+          <div class="card">
+            <div class="card-title">
+              <div>
+                <div>${escapeHtml(entry.label || 'Inköpsrunda')}</div>
+                <span style="font-size:11px; color:var(--text-muted); font-weight:400;">
+                  ${escapeHtml(entry.date)} • ${entry.items.length} varor • ${entry.portions || 4} port
+                </span>
+              </div>
+              <button class="btn-ghost btn-sm" onclick="deleteHistoryEntry('${entry.id}')" title="Ta bort">🗑️</button>
+            </div>
+
+            <div style="font-size:12px; color:var(--text-muted); margin-bottom:10px;">
+              <strong>Meny:</strong> ${mealList}
+            </div>
+
+            <label class="field-label">Köpta varor (klicka på en vara för att lägga till i dagens lista):</label>
+            <div class="chips" style="margin-bottom:12px;">${itemChips}</div>
+
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn-secondary btn-sm" onclick="restoreHistoryItems('${entry.id}')">🛒 Lägg till alla varor igen</button>
+              <button class="btn-secondary btn-sm" onclick="restoreHistoryMenu('${entry.id}')">📅 Återanvänd 14-dagarsmenyn</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.reAddHistoryItem = (name, dept) => {
+      state.extraItems.push({
+        id: 'ext_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        name,
+        dept
+      });
+      saveState();
+      renderShoppingList();
+      showToast(`"${name}" tillagd i inköpslistan`);
+    };
+
+    window.restoreHistoryItems = (entryId) => {
+      const entry = state.history.find((h) => h.id === entryId);
+      if (!entry) return;
+      entry.items.forEach((it) => {
+        state.extraItems.push({
+          id: 'ext_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: it.amountText && it.amountText !== 'Extra' ? `${it.name} (${it.amountText})` : it.name,
+          dept: it.dept || 'Övrigt'
+        });
+      });
+      saveState();
+      renderShoppingList();
+      showToast(`La till ${entry.items.length} varor i dagens lista`);
+    };
+
+    window.restoreHistoryMenu = (entryId) => {
+      const entry = state.history.find((h) => h.id === entryId);
+      if (!entry || !entry.meals) return;
+      state.plan = JSON.parse(JSON.stringify(entry.meals));
+      saveState();
+      renderPlan();
+      renderShoppingList();
+      switchTab('plan');
+      showToast('Tidigare 14-dagarsmeny återställd!');
+    };
+
+    window.deleteHistoryEntry = (entryId) => {
+      state.history = state.history.filter((h) => h.id !== entryId);
+      saveState();
+      renderHistory();
+    };
+
+    // =========================================================================
+    // 8. MODAL-HANTERING (REDIGERA DAG & CUSTOM RECEPT)
+    // =========================================================================
+    function createIngRowHTML(ing = { name: '', amount: 1, unit: 'st', dept: 'Skafferi & Pasta' }) {
+      const deptOptions = DEPARTMENTS.map(
+        (d) => `<option value="${d}" ${d === ing.dept ? 'selected' : ''}>${d}</option>`
+      ).join('');
+      return `
+        <div class="ing-edit-row">
+          <input type="text" class="ing-name" placeholder="Vara (t.ex. Pasta)" value="${escapeAttr(ing.name)}" />
+          <input type="number" step="0.1" class="ing-amt" placeholder="Mängd" value="${ing.amount}" />
+          <input type="text" class="ing-unit" placeholder="Enhet (g/st/dl)" value="${escapeAttr(ing.unit)}" />
+          <select class="ing-dept">${deptOptions}</select>
+          <button class="btn-ghost btn-sm" onclick="this.parentElement.remove()">✕</button>
+        </div>
+      `;
+    }
+
+    function readIngRows(containerEl) {
+      const rows = containerEl.querySelectorAll('.ing-edit-row');
+      const result = [];
+      rows.forEach((row) => {
+        const name = row.querySelector('.ing-name').value.trim();
+        const amount = parseFloat(row.querySelector('.ing-amt').value) || 1;
+        const unit = row.querySelector('.ing-unit').value.trim() || 'st';
+        const dept = row.querySelector('.ing-dept').value || 'Övrigt';
+        if (name) result.push({ name, amount, unit, dept });
+      });
+      return result;
+    }
+
+    window.openEditDay = (idx) => {
+      editingDayIndex = idx;
+      const dayObj = state.plan[idx];
+      document.getElementById('editDayModalTitle').textContent = `Redigera Dag ${dayObj.day}`;
+      document.getElementById('editDayTitleInput').value = dayObj.title;
+      const listEl = document.getElementById('editDayIngList');
+      listEl.innerHTML = (dayObj.ingredients || []).map((ing) => createIngRowHTML(ing)).join('');
+      document.getElementById('editDayModal').classList.add('open');
+    };
+
+    window.closeModal = (id) => {
+      document.getElementById(id).classList.remove('open');
+    };
+
+    // =========================================================================
+    // 9. HJÄLPFUNKTIONER & EVENT LISTENERS
+    // =========================================================================
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, '&#39;');
+    }
+
+    function switchTab(tabName) {
+      ['plan', 'shopping', 'history'].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tabName);
+      });
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabName);
+      });
+      if (tabName === 'shopping') renderShoppingList();
+      if (tabName === 'history') renderHistory();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderCategoryChips();
+      renderSavedCustomRecipes();
+      renderPlan();
+      renderShoppingList();
+
+      // Initiera 2 tomma rader i egen rätt-formuläret
+      const customIngRows = document.getElementById('customIngRows');
+      customIngRows.innerHTML = createIngRowHTML({ name: '', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' });
+
+      // Navigering
+      document.querySelectorAll('.nav-btn').forEach((btn) => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      // Sub-tabs i inköpslistan
+      document.getElementById('subTabCombined').addEventListener('click', () => {
+        activeSubTab = 'combined';
+        document.getElementById('subTabCombined').classList.add('active');
+        document.getElementById('subTabPerDish').classList.remove('active');
+        renderShoppingList();
+      });
+
+      document.getElementById('subTabPerDish').addEventListener('click', () => {
+        activeSubTab = 'perDish';
+        document.getElementById('subTabPerDish').classList.add('active');
+        document.getElementById('subTabCombined').classList.remove('active');
+        renderShoppingList();
+      });
+
+      // Egen rätt-knappar
+      document.getElementById('toggleCustomDrawerBtn').addEventListener('click', () => {
+        document.getElementById('customRecipeForm').classList.toggle('hidden');
+      });
+
+      document.getElementById('addCustomIngRowBtn').addEventListener('click', () => {
+        customIngRows.insertAdjacentHTML('beforeend', createIngRowHTML());
+      });
+
+      document.getElementById('autoIngredientsBtn').addEventListener('click', () => {
+        const title = document.getElementById('customDishName').value.trim();
+        const cat = document.getElementById('customDishCat').value;
+        if (!title) {
+          showToast('Skriv in namnet på maträtten först!');
+          return;
+        }
+        const suggested = suggestIngredientsFromName(title, cat);
+        customIngRows.innerHTML = suggested.map((ing) => createIngRowHTML(ing)).join('');
+        showToast('Ingredienser ifyllda – justera vid behov');
+      });
+
+      const buildCustomRecipeObject = () => {
+        const title = document.getElementById('customDishName').value.trim();
+        const category = document.getElementById('customDishCat').value;
+        if (!title) {
+          showToast('Ange ett namn på maträtten!');
+          return null;
+        }
+        let ingredients = readIngRows(customIngRows);
+        if (ingredients.length === 0) {
+          ingredients = suggestIngredientsFromName(title, category);
+        }
+        return {
+          id: 'custom_' + Date.now(),
+          title,
+          category,
+          ingredients
+        };
+      };
+
+      document.getElementById('saveAndPinCustomBtn').addEventListener('click', () => {
+        const recipe = buildCustomRecipeObject();
+        if (!recipe) return;
+        state.customRecipes.unshift(recipe);
+        pinRecipeToPlan(recipe);
+        renderSavedCustomRecipes();
+        document.getElementById('customDishName').value = '';
+        customIngRows.innerHTML = createIngRowHTML({ name: '', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' });
+      });
+
+      document.getElementById('saveCustomOnlyBtn').addEventListener('click', () => {
+        const recipe = buildCustomRecipeObject();
+        if (!recipe) return;
+        state.customRecipes.unshift(recipe);
+        saveState();
+        renderSavedCustomRecipes();
+        document.getElementById('customDishName').value = '';
+        showToast(`"${recipe.title}" sparad under dina favoriter`);
+      });
+
+      // Generator-kontroller
+      document.getElementById('minPastaInput').addEventListener('change', (e) => {
+        state.minPasta = Math.max(0, Math.min(14, parseInt(e.target.value, 10) || 0));
+        saveState();
+      });
+
+      document.getElementById('portionsSelect').addEventListener('change', (e) => {
+        state.portions = parseInt(e.target.value, 10) || 4;
+        saveState();
+        renderPlan();
+        renderShoppingList();
+      });
+
+      document.getElementById('excludeInput').addEventListener('input', (e) => {
+        state.excludedText = e.target.value;
+        saveState();
+      });
+
+      document.getElementById('generatePlanBtn').addEventListener('click', () => generate14DayPlan(false));
+
+      document.getElementById('unlockAllBtn').addEventListener('click', () => {
+        state.plan.forEach((d) => (d.locked = false));
+        saveState();
+        renderPlan();
+        showToast('Alla 14 dagar upplåsta');
+      });
+
+      // Redigera dag modal
+      document.getElementById('editDayAddIngBtn').addEventListener('click', () => {
+        document.getElementById('editDayIngList').insertAdjacentHTML('beforeend', createIngRowHTML());
+      });
+
+      document.getElementById('saveEditDayBtn').addEventListener('click', () => {
+        if (editingDayIndex === null) return;
+        const title = document.getElementById('editDayTitleInput').value.trim();
+        const ingredients = readIngRows(document.getElementById('editDayIngList'));
+        if (title) state.plan[editingDayIndex].title = title;
+        state.plan[editingDayIndex].ingredients = ingredients;
+        saveState();
+        renderPlan();
+        renderShoppingList();
+        closeModal('editDayModal');
+        showToast('Ändringar sparade');
+      });
+
+      // Extra varor i inköpslistan
+      document.getElementById('addExtraItemBtn').addEventListener('click', () => {
+        const input = document.getElementById('extraItemInput');
+        const dept = document.getElementById('extraItemDept').value;
+        const val = input.value.trim();
+        if (!val) return;
+        state.extraItems.push({
+          id: 'ext_' + Date.now(),
+          name: val,
+          dept
+        });
+        input.value = '';
+        saveState();
+        renderShoppingList();
+      });
+
+      // Kopiera inköpslista
+      document.getElementById('copyListBtn').addEventListener('click', async () => {
+        const items = getCombinedShoppingItems();
+        let text = `INKÖPSLISTA (${state.portions} port)\n\n`;
+        DEPARTMENTS.forEach((dept) => {
+          const list = items.filter((i) => i.dept === dept);
+          if (list.length === 0) return;
+          text += `${dept.toUpperCase()}:\n`;
+          list.forEach((it) => {
+            const check = state.checkedMap[it.key] ? '[x]' : '[ ]';
+            const amt = it.isExtra ? '' : ` – ${it.amount} ${it.unit}`;
+            text += `${check} ${it.name}${amt}\n`;
+          });
+          text += '\n';
+        });
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast('Inköpslistan kopierad till urklipp!');
+        } catch {
+          showToast('Kunde inte kopiera automatiskt');
+        }
+      });
+
+      // Wake Lock (håll skärmen vaken i butiken)
+      document.getElementById('wakeLockBtn').addEventListener('click', async () => {
+        const btn = document.getElementById('wakeLockBtn');
+        if (!('wakeLock' in navigator)) {
+          showToast('Din webbläsare stöder inte skärmlås-API');
+          return;
+        }
+        try {
+          if (wakeLock) {
+            await wakeLock.release();
+            wakeLock = null;
+            btn.textContent = '☀️ Håll skärm vaken: Av';
+          } else {
+            wakeLock = await navigator.wakeLock.request('screen');
+            btn.textContent = '☀️ Håll skärm vaken: På';
+            showToast('Skärmen hålls tänd i butiken');
+          }
+        } catch {
+          showToast('Kunde inte aktivera skärmlås');
+        }
+      });
+
+      // Slutför handling & spara i historik
+      document.getElementById('completeTripBtn').addEventListener('click', () => {
+        const allItems = getCombinedShoppingItems();
+        if (allItems.length === 0) return;
+
+        const checkedItems = allItems.filter((i) => !!state.checkedMap[i.key]);
+        const itemsToSave = checkedItems.length > 0 ? checkedItems : allItems;
+
+        const now = new Date();
+        const dateStr = now.toLocaleDateString('sv-SE', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        state.history.unshift({
+          id: 'hist_' + Date.now(),
+          date: dateStr,
+          label: `Storhandling ${now.toLocaleDateString('sv-SE')}`,
+          portions: state.portions,
+          items: itemsToSave.map((it) => ({
+            name: it.name,
+            amountText: it.isExtra ? 'Extra' : `${it.amount} ${it.unit}`.trim(),
+            dept: it.dept
+          })),
+          meals: JSON.parse(JSON.stringify(state.plan))
+        });
+
+        state.checkedMap = {};
+        state.extraItems = [];
+        saveState();
+        renderShoppingList();
+        renderHistory();
+        switchTab('history');
+        showToast('Inköpsrundan sparad i historiken!');
+      });
+
+      document.getElementById('uncheckAllBtn').addEventListener('click', () => {
+        state.checkedMap = {};
+        saveState();
+        renderShoppingList();
+        showToast('Alla bockar nollställda');
+      });
+
+      // Sök i historik
+      document.getElementById('historySearchInput').addEventListener('input', renderHistory);
+
+      // App-installationsmodal
+      document.getElementById('installAppBtn').addEventListener('click', () => {
+        document.getElementById('installModal').classList.add('open');
+      });
+
+      document.getElementById('triggerNativeInstallBtn').addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        closeModal('installModal');
+      });
+
+      // Inställningar & Backup
+      document.getElementById('openSettingsBtn').addEventListener('click', () => {
+        document.getElementById('settingsModal').classList.add('open');
+      });
+
+      document.getElementById('exportBackupBtn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `veckomenyn14_backup_${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+      });
+
+      document.getElementById('importBackupInput').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const imported = JSON.parse(ev.target.result);
+            if (imported && Array.isArray(imported.plan)) {
+              state = { ...state, ...imported };
+              saveState();
+              renderCategoryChips();
+              renderSavedCustomRecipes();
+              renderPlan();
+              renderShoppingList();
+              renderHistory();
+              closeModal('settingsModal');
+              showToast('Backup återställd!');
+            } else {
+              showToast('Ogiltig backup-fil');
+            }
+          } catch {
+            showToast('Kunde inte läsa filen');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('resetAllDataBtn').addEventListener('click', () => {
+        if (confirm('Vill du verkligen rensa all sparad historik, egna rätter och matsedlar?')) {
+          localStorage.removeItem(STORAGE_KEY);
+          location.reload();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
