@@ -7,7 +7,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Veckomenyn 14" />
-  <title>Veckomenyn 14 – Matsedel & Inköpslista</title>
+  <title>Veckomenyn 14 – Matsedel, Recept & Inköpslista</title>
   <style>
     :root {
       --bg: #0b1120;
@@ -164,7 +164,8 @@
 
     input[type="text"],
     input[type="number"],
-    select {
+    select,
+    textarea {
       background: var(--bg);
       border: 1px solid var(--border);
       color: var(--text);
@@ -175,8 +176,14 @@
       width: 100%;
     }
 
+    textarea {
+      resize: vertical;
+      line-height: 1.45;
+    }
+
     input:focus,
-    select:focus {
+    select:focus,
+    textarea:focus {
       outline: none;
       border-color: var(--primary);
     }
@@ -288,7 +295,7 @@
       margin-bottom: 5px;
     }
 
-    /* Meal Plan Cards */
+    /* Meal Plan Cards & Recipe Drawer */
     .week-heading {
       font-size: 14px;
       font-weight: 700;
@@ -346,6 +353,14 @@
       border-radius: 6px;
     }
 
+    .time-tag {
+      font-size: 11px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+
     .day-title {
       font-size: 15px;
       font-weight: 700;
@@ -359,27 +374,106 @@
       flex-shrink: 0;
     }
 
-    .day-ingredients {
-      margin-top: 10px;
-      padding-top: 10px;
-      border-top: 1px dashed var(--border);
-      font-size: 13px;
+    /* Recipe Tabs inside each Day Card */
+    .recipe-drawer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
     }
 
-    .ing-pill-list {
+    .recipe-tabs {
       display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 8px;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+      gap: 4px;
     }
 
-    .ing-pill {
+    .recipe-tab-btn {
+      flex: 1;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .recipe-tab-btn.active {
+      background: var(--surface-2);
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+    }
+
+    .ing-table {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .ing-row-item {
       background: var(--bg);
       border: 1px solid var(--border);
-      padding: 4px 8px;
-      border-radius: 7px;
-      font-size: 12px;
-      color: #cbd5e1;
+      border-radius: 8px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12.5px;
+    }
+
+    .ing-row-item span:last-child {
+      color: #6ee7b7;
+      font-weight: 700;
+      margin-left: 8px;
+      white-space: nowrap;
+    }
+
+    .steps-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 10px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 13px;
+      color: #e2e8f0;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .step-item.step-done {
+      opacity: 0.48;
+      text-decoration: line-through;
+    }
+
+    .step-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      font-size: 11px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
     }
 
     /* Shopping List */
@@ -507,7 +601,7 @@
       border: 1px solid var(--border);
       border-radius: 16px;
       width: 100%;
-      max-width: 520px;
+      max-width: 540px;
       max-height: 88vh;
       overflow-y: auto;
       padding: 18px;
@@ -557,7 +651,7 @@
         <div class="brand-badge">14D</div>
         <div>
           <h1>Veckomenyn 14</h1>
-          <span id="headerSubtitle">14 dagars matsedel & inköpslista</span>
+          <span id="headerSubtitle">14 dagars matsedel, recept & inköp</span>
         </div>
       </div>
       <div class="header-actions">
@@ -577,7 +671,7 @@
       <div class="card">
         <div class="card-title">
           <span>1. Lägg till egna rätter du vill ha med</span>
-          <button class="btn-ghost btn-sm" id="toggleCustomDrawerBtn">+ Ny rätt</button>
+          <button class="btn-ghost btn-sm" id="toggleCustomDrawerBtn">Dölj / Visa</button>
         </div>
 
         <div id="customRecipeForm">
@@ -600,11 +694,16 @@
           </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px;">
-            <button class="btn-secondary btn-sm" id="autoIngredientsBtn">✨ Auto-fyll ingredienser från namnet</button>
+            <button class="btn-secondary btn-sm" id="autoIngredientsBtn">✨ Auto-fyll ingredienser & recept</button>
             <button class="btn-secondary btn-sm" id="addCustomIngRowBtn">+ Lägg till ingrediensrad</button>
           </div>
 
           <div id="customIngRows"></div>
+
+          <div style="margin-top:8px;">
+            <label class="field-label">Tillagning (ett steg per rad – valfritt)</label>
+            <textarea id="customDishSteps" rows="3" placeholder="1. Koka pastan enligt anvisning på förpackningen.&#10;2. Stek kycklingen i smör och krydda..."></textarea>
+          </div>
 
           <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px;">
             <button class="btn-primary btn-sm" id="saveAndPinCustomBtn">Lägg in i 14-dagarsmenyn</button>
@@ -730,7 +829,7 @@
   <nav class="bottom-nav">
     <button class="nav-btn active" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-      <span>Matsedel (14d)</span>
+      <span>Matsedel & Recept</span>
     </button>
     <button class="nav-btn" data-tab="shopping">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
@@ -742,21 +841,31 @@
     </button>
   </nav>
 
-  <!-- MODAL: REDIGERA DAGENS RÄTT -->
+  <!-- MODAL: REDIGERA DAGENS RÄTT & RECEPT -->
   <div class="modal-backdrop" id="editDayModal">
     <div class="modal-box">
       <div class="card-title">
         <span id="editDayModalTitle">Redigera dag</span>
         <button class="btn-ghost btn-sm" onclick="closeModal('editDayModal')">✕</button>
       </div>
-      <div style="margin-bottom:10px;">
-        <label class="field-label">Maträtt</label>
-        <input type="text" id="editDayTitleInput" />
+      <div class="grid-2" style="margin-bottom:10px;">
+        <div>
+          <label class="field-label">Maträtt</label>
+          <input type="text" id="editDayTitleInput" />
+        </div>
+        <div>
+          <label class="field-label">Tillagningstid (t.ex. "25 min")</label>
+          <input type="text" id="editDayTimeInput" placeholder="25 min" />
+        </div>
       </div>
       <div style="margin-bottom:10px;">
         <label class="field-label">Ingredienser (grundmängd för 4 portioner)</label>
         <div id="editDayIngList"></div>
         <button class="btn-secondary btn-sm" id="editDayAddIngBtn" style="margin-top:6px;">+ Lägg till ingrediens</button>
+      </div>
+      <div style="margin-bottom:10px;">
+        <label class="field-label">Tillagning (ett steg per rad)</label>
+        <textarea id="editDayStepsInput" rows="5" placeholder="Skriv varje steg på en ny rad..."></textarea>
       </div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
         <button class="btn-secondary" onclick="closeModal('editDayModal')">Avbryt</button>
@@ -801,7 +910,7 @@
         <button class="btn-ghost btn-sm" onclick="closeModal('settingsModal')">✕</button>
       </div>
       <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
-        All data (matsedel, egna favoriter, avbockade varor och historik) sparas automatiskt i telefonen. Här kan du ta en säkerhetskopia.
+        All data (matsedel, recept, egna favoriter, avbockade varor och historik) sparas automatiskt i telefonen. Här kan du ta en säkerhetskopia.
       </p>
       <div style="display:flex; flex-direction:column; gap:10px;">
         <button class="btn-primary" id="exportBackupBtn">⬇️ Ladda ner backup (.json)</button>
@@ -865,7 +974,7 @@
         document.head.appendChild(favIcon);
 
         const manifest = {
-          name: 'Veckomenyn 14 – Matsedel & Inköp',
+          name: 'Veckomenyn 14 – Matsedel, Recept & Inköp',
           short_name: 'Veckomenyn 14',
           start_url: '.',
           display: 'standalone',
@@ -894,7 +1003,7 @@
     });
 
     // =========================================================================
-    // 2. RECEPTDATABAS (GRUNDMÄNGDER FÖR 4 PORTIONER)
+    // 2. RECEPTDATABAS MED FULLSTÄNDIGA RECEPT (4 PORTIONER)
     // =========================================================================
     const DEPARTMENTS = [
       'Frukt & Grönt',
@@ -921,6 +1030,7 @@
         id: 'p1',
         title: 'Spaghetti Bolognese',
         category: 'Pasta',
+        time: '30 min',
         ingredients: [
           { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Spaghetti', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
@@ -930,12 +1040,20 @@
           { name: 'Morot', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Tomatpuré', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
           { name: 'Parmesanost', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Finhacka gul lök och vitlök. Skala och riv moroten grovt.',
+          'Bryn nötfärsen i en stekpanna på hög värme tills den fått fin färg. Krydda med salt och svartpeppar.',
+          'Sänk värmen något och tillsätt lök, vitlök, riven morot och tomatpuré. Fräs i 3 minuter.',
+          'Häll i krossade tomater och låt köttfärssåsen småputtra under lock i minst 15–20 minuter.',
+          'Koka spaghettin al dente i rikligt saltat vatten. Servera med köttfärssåsen och riven parmesan.'
         ]
       },
       {
         id: 'p2',
         title: 'Krämig kycklingpasta med soltorkade tomater',
         category: 'Pasta',
+        time: '25 min',
         ingredients: [
           { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Pennepasta', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
@@ -944,12 +1062,20 @@
           { name: 'Färsk spenat', amount: 70, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Kycklingfond', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka pennepastan enligt anvisning på förpackningen. Spara 1 dl av pastavattnet innan du häller av.',
+          'Strimla kycklingfilén och bryn den i smör eller olja i en stekpanna. Krydda med salt och peppar.',
+          'Strimla de soltorkade tomaterna och finhacka vitlöken. Låt fräsa med kycklingen i 2 minuter.',
+          'Häll i vispgrädde, kycklingfond och pastavatten. Låt sjuda i 5 minuter.',
+          'Vänd ner färsk spenat och den nykokta pastan i såsen tills spenaten mjuknat. Servera direkt.'
         ]
       },
       {
         id: 'p3',
         title: 'Pasta Carbonara',
         category: 'Pasta',
+        time: '20 min',
         ingredients: [
           { name: 'Spaghetti', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
           { name: 'Bacon', amount: 280, unit: 'g', dept: 'Kött, Fisk & Veg' },
@@ -957,12 +1083,20 @@
           { name: 'Parmesanost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Vispgrädde', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Svartpeppar', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka upp rikligt med lättsaltat vatten till spaghettin och koka den al dente.',
+          'Strimla baconet och stek det knaprigt i en stekpanna utan extra fett.',
+          'Vispa ihop ägg, vispgrädde, riven parmesanost och rikligt med nymalen svartpeppar i en skål.',
+          'Häll av pastan (spara 0,5 dl pastavatten) och lägg tillbaka i den varma kastrullen bort från plattan.',
+          'Rör snabbt ner äggblandningen och det varma baconet så såsen blir krämig utan att äggen stelnar.'
         ]
       },
       {
         id: 'p4',
         title: 'Lasagne al forno',
         category: 'Pasta',
+        time: '50 min',
         ingredients: [
           { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Lasagneplattor', amount: 250, unit: 'g', dept: 'Skafferi & Pasta' },
@@ -971,12 +1105,20 @@
           { name: 'Mjölk', amount: 5, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Hacka löken och bryn tillsammans med nötfärsen i en stekpanna.',
+          'Tillsätt krossade tomater, salt, peppar och oregano. Låt puttra i 10 minuter.',
+          'Smält smör i en kastrull, vispa ner 2 msk vetemjöl och späd med mjölk lite i taget under vispning till en slät ostsås. Rör ner hälften av osten.',
+          'Varva ostsås, köttfärssås och lasagneplattor i en smord ugnsform. Avsluta med ostsås och resten av osten.',
+          'Grädda mitt i ugnen i ca 30–35 minuter tills lasagnen fått fin gyllenbrun färg.'
         ]
       },
       {
         id: 'p5',
         title: 'Krämig laxpasta med spenat & citron',
         category: 'Pasta',
+        time: '20 min',
         ingredients: [
           { name: 'Laxfilé', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Tagliatelle', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
@@ -984,31 +1126,53 @@
           { name: 'Färsk spenat', amount: 70, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Fiskbuljongtärning', amount: 1, unit: 'st', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka tagliatellen i saltat vatten enligt anvisningen på paketet.',
+          'Skär laxfilén i ca 2x2 cm stora tärningar och krydda med salt och peppar.',
+          'Koka upp crème fraiche, 1 dl vatten, smulad fiskbuljongtärning och finrivet skal från citronen.',
+          'Lägg ner laxbitarna i såsen och låt sjuda försiktigt i 3–4 minuter tills laxen är precis genomkokt.',
+          'Vänd ner färsk spenat, pressad citronsaft och nykokt pasta. Servera genast.'
         ]
       },
       {
         id: 'p6',
         title: 'Pestopasta med mozzarella & körsbärstomater',
         category: 'Pasta',
+        time: '15 min',
         ingredients: [
           { name: 'Fusilli pasta', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
           { name: 'Grön pesto', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' },
           { name: 'Mozzarella', amount: 2, unit: 'st', dept: 'Mejeri & Ägg' },
           { name: 'Körsbärstomater', amount: 250, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Ruccola', amount: 65, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka fusillipastan al dente i saltat vatten. Spara 0,5 dl kokvatten innan du häller av.',
+          'Halvera körsbärstomaterna och riv mozzarellan i mindre bitar.',
+          'Blanda den varma pastan med grön pesto och kokvattnet så peston täcker pastan jämnt.',
+          'Vänd försiktigt ner tomater, mozzarella och ruccola. Toppa med nymalen svartpeppar.'
         ]
       },
       {
         id: 'p7',
-        title: 'Oxfilé- eller biffpasta med champinjoner',
+        title: 'Biffpasta med champinjoner & grädde',
         category: 'Pasta',
+        time: '25 min',
         ingredients: [
           { name: 'Lövbiff eller ryggbiff', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Tagliatelle', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
           { name: 'Färska champinjoner', amount: 200, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
-          { name: 'Oxond / kalvfond', amount: 1.5, unit: 'msk', dept: 'Kryddor & Såser' }
+          { name: 'Oxfond / kalvfond', amount: 1.5, unit: 'msk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Skiva champinjonerna och finhacka löken. Strimla köttet.',
+          'Koka tagliatellen enligt anvisning på förpackningen.',
+          'Stek champinjoner och lök i smör tills vätskan kokat in och de fått fin färg. Lägg åt sidan.',
+          'Bryn köttstrimlorna hastigt på hög värme i 1–2 minuter. Krydda med salt och svartpeppar.',
+          'Lägg tillbaka svamp och lök, häll på vispgrädde och oxfond och låt koka ihop i 3 minuter innan du blandar med pastan.'
         ]
       },
 
@@ -1017,6 +1181,7 @@
         id: 'k1',
         title: 'Kycklingfajitas med tortillabröd',
         category: 'Kyckling',
+        time: '25 min',
         ingredients: [
           { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
@@ -1025,24 +1190,38 @@
           { name: 'Fajita kryddmix', amount: 1, unit: 'påse', dept: 'Kryddor & Såser' },
           { name: 'Gräddfil', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Strimla kycklingfilén, paprikorna och rödlöken.',
+          'Stek kycklingen i olja på hög värme tills den fått fin yta och är genomstekt.',
+          'Tillsätt paprika, rödlök, fajitakrydda och 0,5 dl vatten. Fräs i 3–4 minuter så grönsakerna fortfarande har spänst.',
+          'Värm tortillabröden snabbt och servera med kycklingröran, gräddfil och riven ost.'
         ]
       },
       {
         id: 'k2',
         title: 'Ugnsrostad kyckling med klyftpotatis & bearnaise',
         category: 'Kyckling',
+        time: '40 min',
         ingredients: [
           { name: 'Kycklinginnerfilé', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Fast potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Bearnaisesås', amount: 1, unit: 'burk', dept: 'Mejeri & Ägg' },
           { name: 'Broccoli', amount: 250, unit: 'g', dept: 'Frukt & Grönt' },
           { name: 'Olivolja', amount: 2, unit: 'msk', dept: 'Skafferi & Pasta' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C. Skär potatisen i klyftor, blanda med olivolja och flingsalt på en plåt.',
+          'Rosta potatisen mitt i ugnen i ca 25–30 minuter tills den är gyllene.',
+          'Krydda kycklinginnerfiléerna med salt, peppar och paprikapulver. Stek dem gyllenbruna i smör ca 4–5 minuter per sida.',
+          'Koka broccolibuketterna i lättsaltat vatten i 3 minuter. Servera kycklingen med klyftpotatis, broccoli och bearnaisesås.'
         ]
       },
       {
         id: 'k3',
         title: 'Krämig currykyckling med ris',
         category: 'Kyckling',
+        time: '25 min',
         ingredients: [
           { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
@@ -1050,18 +1229,31 @@
           { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Äpple', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Curry', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka jasminriset enligt anvisning på förpackningen.',
+          'Strimla kycklingen, hacka löken och tärna äpplet.',
+          'Fräs curry och lök i smör i 1 minut så kryddan blommar ut. Lägg i kycklingen och bryn runt om.',
+          'Häll i vispgrädde, 1 dl vatten, äppelbitar och en nypa salt. Låt puttra i 8–10 minuter tills såsen tjocknar.'
         ]
       },
       {
         id: 'k4',
         title: 'Kycklingwok med äggnudlar & grönsaker',
         category: 'Kyckling',
+        time: '20 min',
         ingredients: [
           { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Äggnudlar', amount: 250, unit: 'g', dept: 'Skafferi & Pasta' },
           { name: 'Wokgrönsaker', amount: 400, unit: 'g', dept: 'Bröd & Frys' },
           { name: 'Japansk soja', amount: 3, unit: 'msk', dept: 'Kryddor & Såser' },
           { name: 'Sweet chilisås', amount: 0.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Tillaga äggnudlarna enligt anvisning på paketet och spola snabbt i kallt vatten.',
+          'Strimla kycklingfilén och woka i olja på hög värme i 4–5 minuter.',
+          'Tillsätt wokgrönsakerna och fräs under omrörning i ytterligare 3–4 minuter.',
+          'Vänd ner nudlar, japansk soja och sweet chilisås. Blanda runt tills allt är rykande varmt.'
         ]
       },
 
@@ -1070,6 +1262,7 @@
         id: 'm1',
         title: 'Klassiska fredagstacos',
         category: 'Kött & Färs',
+        time: '20 min',
         ingredients: [
           { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
@@ -1080,12 +1273,19 @@
           { name: 'Tomater', amount: 3, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Gräddfil', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Bryn nötfärsen i stekpanna tills den är smulig och genomstekt.',
+          'Tillsätt tacokrydda och 1 dl vatten. Låt puttra utan lock i 5 minuter tills vätskan kokat in.',
+          'Tärna gurka och tomater. Häll av majsen och lägg upp alla tillbehör i skålar.',
+          'Värm tortillabröden och servera.'
         ]
       },
       {
         id: 'm2',
         title: 'Hemgjorda smashburgare med briochebröd',
         category: 'Kött & Färs',
+        time: '25 min',
         ingredients: [
           { name: 'Högrevsfärs', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Brioche hamburgerbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' },
@@ -1093,12 +1293,20 @@
           { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Hamburgerdressing', amount: 1, unit: 'flaska', dept: 'Kryddor & Såser' },
           { name: 'Pommes frites', amount: 750, unit: 'g', dept: 'Bröd & Frys' }
+        ],
+        steps: [
+          'Tillaga pommes frites i ugn eller airfryer enligt anvisning.',
+          'Forma högrevsfärsen löst till 8 lika stora bollar (för dubbelburgare). Skiva rödlöken tunt.',
+          'Hetta upp en stekpanna eller stekbord rykande hett. Lägg i bollarna, pressa ut dem tunt med stekspade och krydda med salt och peppar.',
+          'Vänd efter ca 1,5 minut när de fått krispig stekyta, lägg på cheddarost och låt smälta.',
+          'Rosta briochebröden snabbt och montera burgarna med dressing och rödlök.'
         ]
       },
       {
         id: 'm3',
         title: 'Chili con carne med ris',
         category: 'Kött & Färs',
+        time: '30 min',
         ingredients: [
           { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Vita bönor i tomatsås', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
@@ -1107,12 +1315,19 @@
           { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka jasminriset enligt anvisning på paketet.',
+          'Hacka lök och vitlök. Bryn nötfärsen i en gryta tillsammans med löken.',
+          'Krydda med spiskummin, paprikapulver, chili och salt. Rör ner krossade tomater och vita bönor.',
+          'Skölj kidneybönorna och vänd ner dem. Låt grytan sjuda i 10–15 minuter och servera med riset.'
         ]
       },
       {
         id: 'm4',
         title: 'Pannbiff med stekt lök & kokt potatis',
         category: 'Kött & Färs',
+        time: '35 min',
         ingredients: [
           { name: 'Blandfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
@@ -1120,6 +1335,13 @@
           { name: 'Vispgrädde', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Ströbröd', amount: 0.5, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Skala och koka potatisen mjuk i saltat vatten.',
+          'Blanda ströbröd med 1 dl vatten/mjölk och låt svälla 5 min. Blanda ner blandfärs, salt och peppar och forma 8 biffar.',
+          'Skiva löken och stek den mjuk och gyllenbrun i smör. Lägg åt sidan.',
+          'Stek pannbiffarna ca 3–4 minuter per sida. Vispa ur pannan med grädde och en skvätt soja till en sky.',
+          'Servera biffarna med stekt lök, gräddsås, potatis och lingonsylt.'
         ]
       },
 
@@ -1128,6 +1350,7 @@
         id: 'f1',
         title: 'Ugnsbakad lax med citron, dill & potatis',
         category: 'Fisk & Skaldjur',
+        time: '30 min',
         ingredients: [
           { name: 'Laxfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
@@ -1135,12 +1358,19 @@
           { name: 'Färsk dill', amount: 1, unit: 'kruka', dept: 'Frukt & Grönt' },
           { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Gröna ärtor', amount: 200, unit: 'g', dept: 'Bröd & Frys' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Skala och koka potatisen i saltat vatten.',
+          'Lägg laxfiléerna i en ugnsform, krydda med salt, citronpeppar och pressad citron. Baka i ugnen i ca 15 minuter.',
+          'Rör ihop crème fraiche med finhackad dill, rivet citronskal och en nypa salt till en kall sås.',
+          'Koka upp de gröna ärtorna snabbt och servera allt tillsammans.'
         ]
       },
       {
         id: 'f2',
         title: 'Fiskpinnar med potatismos & remouladsås',
         category: 'Fisk & Skaldjur',
+        time: '25 min',
         ingredients: [
           { name: 'Fiskpinnar', amount: 1, unit: 'förp', dept: 'Bröd & Frys' },
           { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
@@ -1148,12 +1378,19 @@
           { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' },
           { name: 'Remouladsås', amount: 1, unit: 'tub', dept: 'Kryddor & Såser' },
           { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Skala potatisen, skär i mindre bitar och koka mjuk i lättsaltat vatten (ca 15 min).',
+          'Stek fiskpinnarna frasiga i smör och olja på medelvärme i ca 3–4 minuter per sida.',
+          'Häll av potatisen, pressa eller stöt den och vispa ihop med varm mjölk, smör, salt och vitpeppar.',
+          'Servera fiskpinnarna med potatismos, remouladsås och citronklyftor.'
         ]
       },
       {
         id: 'f3',
         title: 'Krämig fiskgryta med torsk & saffran',
         category: 'Fisk & Skaldjur',
+        time: '25 min',
         ingredients: [
           { name: 'Torskfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Potatis', amount: 600, unit: 'g', dept: 'Frukt & Grönt' },
@@ -1161,6 +1398,12 @@
           { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Saffran', amount: 0.5, unit: 'g', dept: 'Kryddor & Såser' },
           { name: 'Fiskbuljongtärning', amount: 1, unit: 'st', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Skala och skär potatis och morötter i slantar eller mindre bitar.',
+          'Koka upp 3 dl vatten, vispgrädde, saffran och fiskbuljongtärning i en gryta. Lägg i potatis och morötter och sjud i 12 minuter.',
+          'Skär torsken i munsbitar och krydda med salt.',
+          'Lägg ner torsken i grytan och låt sjuda under lock i 4–5 minuter tills fisken är vit och fast.'
         ]
       },
 
@@ -1169,6 +1412,7 @@
         id: 'h1',
         title: 'Korvstroganoff med ris',
         category: 'Husmanskost',
+        time: '20 min',
         ingredients: [
           { name: 'Falukorv', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
@@ -1176,12 +1420,19 @@
           { name: 'Tomatpuré', amount: 3, unit: 'msk', dept: 'Kryddor & Såser' },
           { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Dijonsenap', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka jasminriset enligt anvisning på förpackningen.',
+          'Strimla falukorven och finhacka den gula löken.',
+          'Stek falukorv och lök i smör tills korven fått fin färg. Rör ner tomatpurén och fräs i 1 minut.',
+          'Häll i vispgrädde, 0,5 dl vatten och dijonsenap. Låt småputtra i 5 minuter, smaka av med salt och peppar.'
         ]
       },
       {
         id: 'h2',
         title: 'Köttbullar med potatismos, gräddsås & lingon',
         category: 'Husmanskost',
+        time: '25 min',
         ingredients: [
           { name: 'Köttbullar', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
@@ -1189,30 +1440,50 @@
           { name: 'Mjölk', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' },
           { name: 'Inlagd gurka', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Skala och koka potatisen mjuk i saltat vatten.',
+          'Stek köttbullarna gyllenbruna i smör på medelvärme.',
+          'Häll av potatisen och vispa till mos tillsammans med varm mjölk, smör, salt och vitpeppar.',
+          'Koka ihop vispgrädde med 1 dl vatten, en skvätt soja och lite oxfond till en snabb gräddsås. Servera med lingon och pressgurka.'
         ]
       },
       {
         id: 'h3',
         title: 'Stekt falukorv med stuvade makaroner',
         category: 'Husmanskost',
+        time: '25 min',
         ingredients: [
           { name: 'Falukorv', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Idealmakaroner', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Mjölk', amount: 8, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Smör', amount: 1, unit: 'msk', dept: 'Mejeri & Ägg' },
           { name: 'Ketchup', amount: 1, unit: 'flaska', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka upp mjölken tillsammans med smör och 0,5 tsk salt i en tjockbottnad kastrull.',
+          'Rör ner idealmakaronerna och låt sjuda på svag värme under omrörning i ca 15–18 minuter tills stuvningen tjocknat.',
+          'Skiva falukorven och stek skivorna gyllenbruna i stekpanna.',
+          'Smaka av makaronerna med riven muskot och vitpeppar och servera med korven.'
         ]
       },
       {
         id: 'h4',
         title: 'Ugnspannkaka med fläsk & lingonsylt',
         category: 'Husmanskost',
+        time: '35 min',
         ingredients: [
           { name: 'Rimmat sidfläsk eller bacon', amount: 280, unit: 'g', dept: 'Kött, Fisk & Veg' },
           { name: 'Ägg', amount: 4, unit: 'st', dept: 'Mejeri & Ägg' },
           { name: 'Mjölk', amount: 8, unit: 'dl', dept: 'Mejeri & Ägg' },
           { name: 'Vetemjöl', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Lingonsylt', amount: 1.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C. Vispa ihop vetemjöl, hälften av mjölken och 0,5 tsk salt till en klumpfri smet.',
+          'Vispa ner resten av mjölken och äggen.',
+          'Tärna fläsket och bryn det i en långpanna i ugnen i ca 5 minuter.',
+          'Häll pannkakssmeten över det varma fläsket och grädda mitt i ugnen i ca 25 minuter tills pannkakan stannat och fått fin färg.'
         ]
       },
 
@@ -1221,18 +1492,26 @@
         id: 'v1',
         title: 'Halloumistroganoff med ris',
         category: 'Vegetariskt',
+        time: '20 min',
         ingredients: [
           { name: 'Halloumi', amount: 400, unit: 'g', dept: 'Mejeri & Ägg' },
           { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
           { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Koka jasminriset enligt anvisning på paketet.',
+          'Skär halloumin i stavar och finhacka löken.',
+          'Stek halloumin gyllenbrun i olja i en stekpanna. Lägg i löken på slutet så den mjuknar.',
+          'Rör ner krossade tomater, crème fraiche och svartpeppar. Låt sjuda i 5 minuter och servera med riset.'
         ]
       },
       {
         id: 'v2',
         title: 'Krämig linssoppa med vitlöksbröd',
         category: 'Vegetariskt',
+        time: '25 min',
         ingredients: [
           { name: 'Röda linser', amount: 3, unit: 'dl', dept: 'Skafferi & Pasta' },
           { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
@@ -1240,18 +1519,31 @@
           { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Morot', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Vitlöksbröd', amount: 1, unit: 'förp', dept: 'Bröd & Frys' }
+        ],
+        steps: [
+          'Hacka lök och riv morötterna grovt. Fräs mjukt i olja i en kastrull tillsammans med curry eller spiskummin.',
+          'Skölj de röda linserna och häll i grytan tillsammans med krossade tomater, kokosmjölk, 4 dl vatten och grönsaksbuljong.',
+          'Låt soppan koka under lock i ca 15 minuter tills linserna är mjuka. Grädda vitlöksbröden under tiden.',
+          'Mixa soppan slät eller servera den rustik med varmt vitlöksbröd.'
         ]
       },
       {
         id: 'v3',
         title: 'Halloumiburgare med sötpotatispommes',
         category: 'Vegetariskt',
+        time: '25 min',
         ingredients: [
           { name: 'Halloumi', amount: 400, unit: 'g', dept: 'Mejeri & Ägg' },
           { name: 'Hamburgerbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' },
           { name: 'Sötpotatispommes', amount: 600, unit: 'g', dept: 'Bröd & Frys' },
           { name: 'Avokado', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
           { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Tillaga sötpotatispommes i ugn eller airfryer enligt anvisning.',
+          'Skär halloumin i 4 tjocka skivor. Skiva avokado och rödlök.',
+          'Stek halloumiskivorna i lite olja ca 2 minuter per sida tills de fått fin yta.',
+          'Rosta hamburgerbröden och fyll med halloumi, avokado, rödlök och valfri dressing.'
         ]
       }
     ];
@@ -1259,22 +1551,24 @@
     // =========================================================================
     // 3. STATE & LOKAL SPARNING
     // =========================================================================
-    const STORAGE_KEY = 'veckomenyn14_state_v2';
+    const STORAGE_KEY = 'veckomenyn14_state_v3';
 
     let state = {
-      plan: [], // 14 objects: { day, id, title, category, locked, ingredients: [] }
+      plan: [], // 14 objects: { day, id, title, category, time, locked, ingredients: [], steps: [] }
       portions: 4,
       minPasta: 3,
       selectedCategories: [...ALL_CATEGORIES],
       excludedText: '',
       customRecipes: [],
-      extraItems: [], // { id, name, dept }
-      checkedMap: {}, // key -> boolean
-      history: [] // { id, date, label, portions, items: [{name, amountText, dept}], meals: [title] }
+      extraItems: [],
+      checkedMap: {},
+      history: []
     };
 
     let activeSubTab = 'combined'; // 'combined' | 'perDish'
-    let expandedDays = {};
+    let expandedDays = {}; // idx -> boolean
+    let dayActiveTab = {}; // idx -> 'ingredients' | 'steps'
+    let completedSteps = {}; // "idx_stepIdx" -> boolean
     let editingDayIndex = null;
     let wakeLock = null;
 
@@ -1288,10 +1582,24 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('veckomenyn14_state_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
+          // Fyll på receptsteg på befintliga sparade dagar om de saknas
+          if (Array.isArray(state.plan)) {
+            state.plan.forEach((d) => {
+              if (!d.steps || d.steps.length === 0) {
+                const match = BASE_RECIPES.find((b) => b.id === d.id || b.title === d.title);
+                if (match) {
+                  d.steps = [...match.steps];
+                  d.time = d.time || match.time;
+                } else {
+                  d.steps = buildDefaultSteps(d.title, d.category);
+                }
+              }
+            });
+          }
         }
       } catch (e) {
         console.error('Fel vid inläsning:', e);
@@ -1312,8 +1620,26 @@
     }
 
     // =========================================================================
-    // 4. SMART INGREDIENS-GENERATOR FÖR EGNA RÄTTER
+    // 4. SMART INGREDIENS- & RECEPTGENERATOR FÖR EGNA RÄTTER
     // =========================================================================
+    function buildDefaultSteps(dishName, category) {
+      const lower = (dishName || '').toLowerCase();
+      if (lower.includes('pasta') || category === 'Pasta') {
+        return [
+          'Koka pastan al dente i rikligt saltat vatten enligt anvisning på förpackningen.',
+          'Förbered och bryn huvudråvaran och grönsakerna i smör eller olja.',
+          'Tillsätt såsbas och kryddor och låt sjuda i 5–10 minuter.',
+          'Vänd ner den nykokta pastan i såsen och servera direkt.'
+        ];
+      }
+      return [
+        'Förbered tillbehör (koka ris, potatis eller pasta enligt förpackningen).',
+        'Skär och bryn huvudråvaran och grönsakerna i smör eller olja på medelhög värme.',
+        'Tillsätt kryddor och eventuell sås/vätska och låt sjuda tills allt är genomlagat.',
+        'Smaka av med salt och peppar och servera.'
+      ];
+    }
+
     function suggestIngredientsFromName(dishName, category) {
       const lower = dishName.toLowerCase();
       const list = [];
@@ -1419,6 +1745,19 @@
       return pool[Math.floor(Math.random() * pool.length)];
     }
 
+    function cloneRecipeToDay(picked, dayNumber, locked = false) {
+      return {
+        day: dayNumber,
+        id: picked.id,
+        title: picked.title,
+        category: picked.category,
+        time: picked.time || '25 min',
+        locked,
+        ingredients: JSON.parse(JSON.stringify(picked.ingredients || [])),
+        steps: JSON.parse(JSON.stringify(picked.steps || buildDefaultSteps(picked.title, picked.category)))
+      };
+    }
+
     function generate14DayPlan(silent = false) {
       const pool = getAllAvailableRecipes();
       if (pool.length === 0) {
@@ -1430,7 +1769,6 @@
       const newPlan = new Array(14).fill(null);
       const usedIds = new Set();
 
-      // Behåll låsta dagar
       for (let i = 0; i < 14; i++) {
         if (oldPlan[i] && oldPlan[i].locked) {
           newPlan[i] = JSON.parse(JSON.stringify(oldPlan[i]));
@@ -1438,37 +1776,26 @@
         }
       }
 
-      // Räkna befintliga pastarätter
       let pastaCount = newPlan.filter((d) => d && d.category === 'Pasta').length;
       const pastaPool = pool.filter((r) => r.category === 'Pasta');
 
-      // Fyll upp till minst antal önskade pastarätter
       const openIndices = [];
       for (let i = 0; i < 14; i++) {
         if (!newPlan[i]) openIndices.push(i);
       }
-      // Blanda öppna platser
       openIndices.sort(() => Math.random() - 0.5);
 
       for (const idx of openIndices) {
         if (pastaCount < state.minPasta && pastaPool.length > 0) {
           const picked = pickRandom(pastaPool, usedIds);
           if (picked) {
-            newPlan[idx] = {
-              day: idx + 1,
-              id: picked.id,
-              title: picked.title,
-              category: picked.category,
-              locked: false,
-              ingredients: JSON.parse(JSON.stringify(picked.ingredients))
-            };
+            newPlan[idx] = cloneRecipeToDay(picked, idx + 1, false);
             usedIds.add(picked.id);
             pastaCount++;
           }
         }
       }
 
-      // Fyll resterande dagar (undvik samma kategori två dagar i rad om möjligt)
       for (let i = 0; i < 14; i++) {
         if (newPlan[i]) {
           newPlan[i].day = i + 1;
@@ -1478,22 +1805,16 @@
         const variedPool = pool.filter((r) => r.category !== prevCat);
         const picked = pickRandom(variedPool.length > 0 ? variedPool : pool, usedIds) || pool[0];
 
-        newPlan[i] = {
-          day: i + 1,
-          id: picked.id,
-          title: picked.title,
-          category: picked.category,
-          locked: false,
-          ingredients: JSON.parse(JSON.stringify(picked.ingredients))
-        };
+        newPlan[i] = cloneRecipeToDay(picked, i + 1, false);
         usedIds.add(picked.id);
       }
 
       state.plan = newPlan;
+      completedSteps = {};
       saveState();
       renderPlan();
       renderShoppingList();
-      if (!silent) showToast('Ny 14-dagars matsedel skapad!');
+      if (!silent) showToast('Ny 14-dagars matsedel med recept skapad!');
     }
 
     function swapSingleDay(index) {
@@ -1505,14 +1826,7 @@
         ? candidates[Math.floor(Math.random() * candidates.length)]
         : pool[0];
 
-      state.plan[index] = {
-        day: index + 1,
-        id: picked.id,
-        title: picked.title,
-        category: picked.category,
-        locked: state.plan[index].locked,
-        ingredients: JSON.parse(JSON.stringify(picked.ingredients))
-      };
+      state.plan[index] = cloneRecipeToDay(picked, index + 1, state.plan[index].locked);
       saveState();
       renderPlan();
       renderShoppingList();
@@ -1524,14 +1838,8 @@
       let targetIdx = state.plan.findIndex((d) => !d.locked && d.id !== recipe.id);
       if (targetIdx === -1) targetIdx = 0;
 
-      state.plan[targetIdx] = {
-        day: targetIdx + 1,
-        id: recipe.id,
-        title: recipe.title,
-        category: recipe.category,
-        locked: true,
-        ingredients: JSON.parse(JSON.stringify(recipe.ingredients))
-      };
+      state.plan[targetIdx] = cloneRecipeToDay(recipe, targetIdx + 1, true);
+      expandedDays[targetIdx] = true;
       saveState();
       renderPlan();
       renderShoppingList();
@@ -1594,7 +1902,7 @@
     }
 
     // =========================================================================
-    // 7. RENDERING AV UI
+    // 7. RENDERING AV UI (MED INGREDIENS- & TILLAGNINGSFLIKAR)
     // =========================================================================
     function renderCategoryChips() {
       const wrap = document.getElementById('categoryChips');
@@ -1659,8 +1967,32 @@
         if (idx === 7) html += `<div class="week-heading">Vecka 2 (Dag 8–14)</div>`;
 
         const isOpen = !!expandedDays[idx];
-        const ingPills = (item.ingredients || [])
-          .map((ing) => `<span class="ing-pill">${escapeHtml(ing.name)} (${formatScaledAmount(ing.amount, ing.unit)})</span>`)
+        const activeTab = dayActiveTab[idx] || 'ingredients';
+
+        const ingRows = (item.ingredients || [])
+          .map((ing) => `
+            <div class="ing-row-item">
+              <span>${escapeHtml(ing.name)}</span>
+              <span>${escapeHtml(formatScaledAmount(ing.amount, ing.unit))}</span>
+            </div>
+          `)
+          .join('');
+
+        const steps = item.steps && item.steps.length > 0
+          ? item.steps
+          : buildDefaultSteps(item.title, item.category);
+
+        const stepsHtml = steps
+          .map((stepText, sIdx) => {
+            const stepKey = `${idx}_${sIdx}`;
+            const done = !!completedSteps[stepKey];
+            return `
+              <li class="step-item ${done ? 'step-done' : ''}" onclick="toggleCookingStep(${idx}, ${sIdx})">
+                <div class="step-badge">${done ? '✓' : sIdx + 1}</div>
+                <div>${escapeHtml(stepText)}</div>
+              </li>
+            `;
+          })
           .join('');
 
         html += `
@@ -1670,12 +2002,13 @@
                 <div class="day-meta">
                   <span class="day-num">Dag ${item.day}</span>
                   <span class="cat-tag">${escapeHtml(item.category)}</span>
+                  <span class="time-tag">⏱ ${escapeHtml(item.time || '25 min')}</span>
                 </div>
                 <div class="day-title">${escapeHtml(item.title)}</div>
               </div>
               <div class="day-actions">
-                <button class="btn-ghost btn-sm" onclick="toggleExpandDay(${idx})" title="Visa ingredienser">
-                  ${isOpen ? '▲' : '🛒'}
+                <button class="btn-secondary btn-sm" onclick="toggleExpandDay(${idx})" title="Visa ingredienser & recept">
+                  ${isOpen ? 'Dölj ▲' : '📖 Recept'}
                 </button>
                 <button class="btn-ghost btn-sm" onclick="openEditDay(${idx})" title="Redigera rätt">✏️</button>
                 <button class="btn-ghost btn-sm" onclick="toggleLockDay(${idx})" title="Lås/lås upp">
@@ -1684,10 +2017,31 @@
                 <button class="btn-ghost btn-sm" onclick="swapSingleDay(${idx})" title="Slumpa ny rätt">🔄</button>
               </div>
             </div>
+
             ${isOpen ? `
-              <div class="day-ingredients">
-                <div class="ing-pill-list">${ingPills}</div>
-                <button class="btn-secondary btn-sm" onclick="openEditDay(${idx})">Redigera ingredienser</button>
+              <div class="recipe-drawer">
+                <div class="recipe-tabs">
+                  <button class="recipe-tab-btn ${activeTab === 'ingredients' ? 'active' : ''}" onclick="setDayRecipeTab(${idx}, 'ingredients')">
+                    🛒 Ingredienser (${state.portions} port)
+                  </button>
+                  <button class="recipe-tab-btn ${activeTab === 'steps' ? 'active' : ''}" onclick="setDayRecipeTab(${idx}, 'steps')">
+                    👨‍🍳 Tillagning (${steps.length} steg)
+                  </button>
+                </div>
+
+                ${activeTab === 'ingredients' ? `
+                  <div class="ing-table">${ingRows}</div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <button class="btn-secondary btn-sm" onclick="openEditDay(${idx})">✏️ Redigera ingredienser / recept</button>
+                    <button class="btn-primary btn-sm" onclick="setDayRecipeTab(${idx}, 'steps')">Gå till tillagning →</button>
+                  </div>
+                ` : `
+                  <ul class="steps-list">${stepsHtml}</ul>
+                  <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+                    <span style="font-size:11px; color:var(--text-muted);">Tips: Tryck på ett steg för att bocka av medan du lagar mat.</span>
+                    <button class="btn-secondary btn-sm" onclick="openEditDay(${idx})">✏️ Redigera steg</button>
+                  </div>
+                `}
               </div>
             ` : ''}
           </div>
@@ -1699,6 +2053,21 @@
 
     window.toggleExpandDay = (idx) => {
       expandedDays[idx] = !expandedDays[idx];
+      if (expandedDays[idx] && !dayActiveTab[idx]) {
+        dayActiveTab[idx] = 'ingredients';
+      }
+      renderPlan();
+    };
+
+    window.setDayRecipeTab = (idx, tab) => {
+      expandedDays[idx] = true;
+      dayActiveTab[idx] = tab;
+      renderPlan();
+    };
+
+    window.toggleCookingStep = (dayIdx, stepIdx) => {
+      const key = `${dayIdx}_${stepIdx}`;
+      completedSteps[key] = !completedSteps[key];
       renderPlan();
     };
 
@@ -1753,7 +2122,6 @@
         });
         container.innerHTML = html || '<p style="color:var(--text-muted);">Inga varor i listan ännu.</p>';
       } else {
-        // Per maträtt (Dag 1–14)
         let html = '';
         state.plan.forEach((dayObj) => {
           html += `<div class="dept-title">Dag ${dayObj.day}: ${escapeHtml(dayObj.title)}</div>`;
@@ -1896,7 +2264,7 @@
     };
 
     // =========================================================================
-    // 8. MODAL-HANTERING (REDIGERA DAG & CUSTOM RECEPT)
+    // 8. MODAL-HANTERING (REDIGERA DAG & RECEPT)
     // =========================================================================
     function createIngRowHTML(ing = { name: '', amount: 1, unit: 'st', dept: 'Skafferi & Pasta' }) {
       const deptOptions = DEPARTMENTS.map(
@@ -1926,13 +2294,23 @@
       return result;
     }
 
+    function parseStepsTextarea(text) {
+      return (text || '')
+        .split('\n')
+        .map((line) => line.replace(/^\d+[\.\)]\s*/, '').trim())
+        .filter(Boolean);
+    }
+
     window.openEditDay = (idx) => {
       editingDayIndex = idx;
       const dayObj = state.plan[idx];
       document.getElementById('editDayModalTitle').textContent = `Redigera Dag ${dayObj.day}`;
       document.getElementById('editDayTitleInput').value = dayObj.title;
+      document.getElementById('editDayTimeInput').value = dayObj.time || '25 min';
       const listEl = document.getElementById('editDayIngList');
       listEl.innerHTML = (dayObj.ingredients || []).map((ing) => createIngRowHTML(ing)).join('');
+      const steps = dayObj.steps && dayObj.steps.length > 0 ? dayObj.steps : buildDefaultSteps(dayObj.title, dayObj.category);
+      document.getElementById('editDayStepsInput').value = steps.join('\n');
       document.getElementById('editDayModal').classList.add('open');
     };
 
@@ -1973,16 +2351,13 @@
       renderPlan();
       renderShoppingList();
 
-      // Initiera 2 tomma rader i egen rätt-formuläret
       const customIngRows = document.getElementById('customIngRows');
       customIngRows.innerHTML = createIngRowHTML({ name: '', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' });
 
-      // Navigering
       document.querySelectorAll('.nav-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Sub-tabs i inköpslistan
       document.getElementById('subTabCombined').addEventListener('click', () => {
         activeSubTab = 'combined';
         document.getElementById('subTabCombined').classList.add('active');
@@ -1997,7 +2372,6 @@
         renderShoppingList();
       });
 
-      // Egen rätt-knappar
       document.getElementById('toggleCustomDrawerBtn').addEventListener('click', () => {
         document.getElementById('customRecipeForm').classList.toggle('hidden');
       });
@@ -2015,7 +2389,11 @@
         }
         const suggested = suggestIngredientsFromName(title, cat);
         customIngRows.innerHTML = suggested.map((ing) => createIngRowHTML(ing)).join('');
-        showToast('Ingredienser ifyllda – justera vid behov');
+        const stepsField = document.getElementById('customDishSteps');
+        if (!stepsField.value.trim()) {
+          stepsField.value = buildDefaultSteps(title, cat).join('\n');
+        }
+        showToast('Ingredienser & tillagningssteg ifyllda');
       });
 
       const buildCustomRecipeObject = () => {
@@ -2029,11 +2407,17 @@
         if (ingredients.length === 0) {
           ingredients = suggestIngredientsFromName(title, category);
         }
+        let steps = parseStepsTextarea(document.getElementById('customDishSteps').value);
+        if (steps.length === 0) {
+          steps = buildDefaultSteps(title, category);
+        }
         return {
           id: 'custom_' + Date.now(),
           title,
           category,
-          ingredients
+          time: '25 min',
+          ingredients,
+          steps
         };
       };
 
@@ -2044,6 +2428,7 @@
         pinRecipeToPlan(recipe);
         renderSavedCustomRecipes();
         document.getElementById('customDishName').value = '';
+        document.getElementById('customDishSteps').value = '';
         customIngRows.innerHTML = createIngRowHTML({ name: '', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' });
       });
 
@@ -2054,10 +2439,10 @@
         saveState();
         renderSavedCustomRecipes();
         document.getElementById('customDishName').value = '';
+        document.getElementById('customDishSteps').value = '';
         showToast(`"${recipe.title}" sparad under dina favoriter`);
       });
 
-      // Generator-kontroller
       document.getElementById('minPastaInput').addEventListener('change', (e) => {
         state.minPasta = Math.max(0, Math.min(14, parseInt(e.target.value, 10) || 0));
         saveState();
@@ -2084,7 +2469,6 @@
         showToast('Alla 14 dagar upplåsta');
       });
 
-      // Redigera dag modal
       document.getElementById('editDayAddIngBtn').addEventListener('click', () => {
         document.getElementById('editDayIngList').insertAdjacentHTML('beforeend', createIngRowHTML());
       });
@@ -2092,17 +2476,21 @@
       document.getElementById('saveEditDayBtn').addEventListener('click', () => {
         if (editingDayIndex === null) return;
         const title = document.getElementById('editDayTitleInput').value.trim();
+        const time = document.getElementById('editDayTimeInput').value.trim();
         const ingredients = readIngRows(document.getElementById('editDayIngList'));
+        const steps = parseStepsTextarea(document.getElementById('editDayStepsInput').value);
+
         if (title) state.plan[editingDayIndex].title = title;
+        if (time) state.plan[editingDayIndex].time = time;
         state.plan[editingDayIndex].ingredients = ingredients;
+        state.plan[editingDayIndex].steps = steps;
         saveState();
         renderPlan();
         renderShoppingList();
         closeModal('editDayModal');
-        showToast('Ändringar sparade');
+        showToast('Recept & ingredienser sparade');
       });
 
-      // Extra varor i inköpslistan
       document.getElementById('addExtraItemBtn').addEventListener('click', () => {
         const input = document.getElementById('extraItemInput');
         const dept = document.getElementById('extraItemDept').value;
@@ -2118,7 +2506,6 @@
         renderShoppingList();
       });
 
-      // Kopiera inköpslista
       document.getElementById('copyListBtn').addEventListener('click', async () => {
         const items = getCombinedShoppingItems();
         let text = `INKÖPSLISTA (${state.portions} port)\n\n`;
@@ -2141,7 +2528,6 @@
         }
       });
 
-      // Wake Lock (håll skärmen vaken i butiken)
       document.getElementById('wakeLockBtn').addEventListener('click', async () => {
         const btn = document.getElementById('wakeLockBtn');
         if (!('wakeLock' in navigator)) {
@@ -2163,7 +2549,6 @@
         }
       });
 
-      // Slutför handling & spara i historik
       document.getElementById('completeTripBtn').addEventListener('click', () => {
         const allItems = getCombinedShoppingItems();
         if (allItems.length === 0) return;
@@ -2209,10 +2594,8 @@
         showToast('Alla bockar nollställda');
       });
 
-      // Sök i historik
       document.getElementById('historySearchInput').addEventListener('input', renderHistory);
 
-      // App-installationsmodal
       document.getElementById('installAppBtn').addEventListener('click', () => {
         document.getElementById('installModal').classList.add('open');
       });
@@ -2225,7 +2608,6 @@
         closeModal('installModal');
       });
 
-      // Inställningar & Backup
       document.getElementById('openSettingsBtn').addEventListener('click', () => {
         document.getElementById('settingsModal').classList.add('open');
       });
