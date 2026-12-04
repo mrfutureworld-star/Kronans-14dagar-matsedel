@@ -719,7 +719,7 @@
 
       <div class="card">
         <div class="card-title">
-          <span>2. Generera 14 dagars matsedel</span>
+          <span>2. Generera 14 dagars matsedel (55 unika rätter)</span>
         </div>
 
         <div class="grid-2" style="margin-bottom: 12px;">
@@ -750,7 +750,7 @@
 
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn-primary" id="generatePlanBtn" style="flex:1; min-width:200px;">
-            🎲 Generera 14 dagars matsedel
+            🎲 Generera 14 unika rätter
           </button>
           <button class="btn-secondary" id="unlockAllBtn">Lås upp alla</button>
         </div>
@@ -1003,7 +1003,7 @@
     });
 
     // =========================================================================
-    // 2. RECEPTDATABAS MED FULLSTÄNDIGA RECEPT (4 PORTIONER)
+    // 2. RECEPTDATABAS – 55 UNIKA MATRÄTTER (4 PORTIONER)
     // =========================================================================
     const DEPARTMENTS = [
       'Frukt & Grönt',
@@ -1025,7 +1025,7 @@
     ];
 
     const BASE_RECIPES = [
-      // PASTA
+      // ===================== PASTA (12 ST) =====================
       {
         id: 'p1',
         title: 'Spaghetti Bolognese',
@@ -1175,8 +1175,108 @@
           'Lägg tillbaka svamp och lök, häll på vispgrädde och oxfond och låt koka ihop i 3 minuter innan du blandar med pastan.'
         ]
       },
+      {
+        id: 'p8',
+        title: 'Pasta Alfredo med vitlök & parmesan',
+        category: 'Pasta',
+        time: '20 min',
+        ingredients: [
+          { name: 'Fettuccine eller tagliatelle', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 3, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Parmesanost', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Smör', amount: 50, unit: 'g', dept: 'Mejeri & Ägg' },
+          { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Färsk persilja', amount: 1, unit: 'kruka', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka pastan al dente i lättsaltat vatten. Spara 1 dl av pastavattnet.',
+          'Smält smöret på låg värme i en vid panna och fräs pressad vitlök i 1 minut utan att den tar färg.',
+          'Häll i vispgrädde och låt sjuda försiktigt i 3–4 minuter.',
+          'Dra pannan från värmen, vispa ner finriven parmesan och pastavatten till en silkeslen sås och vänd ner pastan.'
+        ]
+      },
+      {
+        id: 'p9',
+        title: 'Krämig tonfiskpasta med kapris & citron',
+        category: 'Pasta',
+        time: '15 min',
+        ingredients: [
+          { name: 'Pennepasta', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Tonfisk i olja eller vatten', amount: 2, unit: 'burkar', dept: 'Skafferi & Pasta' },
+          { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Kapris', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka pennepastan enligt anvisning på paketet.',
+          'Finhacka rödlöken och fräs mjuk i lite olja. Häll av tonfisken.',
+          'Rör ner crème fraiche, tonfisk, kapris, rivet citronskal och pressad citronsaft i pannan och värm upp.',
+          'Blanda såsen med den nykokta pastan och smaka av med svartpeppar.'
+        ]
+      },
+      {
+        id: 'p10',
+        title: 'Tortellini i krämig tomatsås med basilika',
+        category: 'Pasta',
+        time: '15 min',
+        ingredients: [
+          { name: 'Färsk tortellini (ost eller skinka)', amount: 500, unit: 'g', dept: 'Mejeri & Ägg' },
+          { name: 'Passerade eller krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 1.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Vitlöksklyfta', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Färsk basilika', amount: 1, unit: 'kruka', dept: 'Frukt & Grönt' },
+          { name: 'Riven ost', amount: 1.5, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Fräs pressad vitlök i olivolja i en traktörpanna i 1 minut.',
+          'Tillsätt passerade tomater, vispgrädde, salt, peppar och en nypa socker. Låt koka ihop i 5 minuter.',
+          'Lägg den färska tortellinin direkt ner i såsen och låt sjuda under lock i 3–4 minuter.',
+          'Toppa med riven ost och färsk basilika.'
+        ]
+      },
+      {
+        id: 'p11',
+        title: 'Salsicciapasta med fänkål & chili',
+        category: 'Pasta',
+        time: '25 min',
+        ingredients: [
+          { name: 'Färsk salsicciakorv', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Rigatoni eller penne', amount: 400, unit: 'g', dept: 'Skafferi & Pasta' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 1.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Parmesanost', amount: 1.5, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Snitta skinnet på salsiccian och tryck ut färsen direkt i en varm stekpanna. Hacka löken.',
+          'Stek korvfärsen och löken smulig och gyllenbrun.',
+          'Häll i krossade tomater och vispgrädde. Låt puttra i 10 minuter medan pastan kokar.',
+          'Blanda pastan med såsen och servera med rikligt med riven parmesan.'
+        ]
+      },
+      {
+        id: 'p12',
+        title: 'Makaronipudding med skinka & purjolök',
+        category: 'Pasta',
+        time: '45 min',
+        ingredients: [
+          { name: 'Idealmakaroner', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Rökt skinka strimlad', amount: 250, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Purjolök', amount: 0.5, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Ägg', amount: 3, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Mjölk', amount: 5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Koka makaronerna 2 minuter kortare än vad som står på paketet.',
+          'Skiva och fräs purjolöken mjuk i smör.',
+          'Blanda makaroner, skinka, purjolök och hälften av osten i en smord ugnsform.',
+          'Vispa ihop ägg, mjölk, salt och peppar och häll över. Toppa med resten av osten och grädda i ca 30 minuter.'
+        ]
+      },
 
-      // KYCKLING
+      // ===================== KYCKLING (9 ST) =====================
       {
         id: 'k1',
         title: 'Kycklingfajitas med tortillabröd',
@@ -1256,8 +1356,108 @@
           'Vänd ner nudlar, japansk soja och sweet chilisås. Blanda runt tills allt är rykande varmt.'
         ]
       },
+      {
+        id: 'k5',
+        title: 'Flygande Jakob med ris & jordnötter',
+        category: 'Kyckling',
+        time: '35 min',
+        ingredients: [
+          { name: 'Kycklingfilé eller grillad kyckling', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Bacon', amount: 140, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Vispgrädde', amount: 3, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Chilisås (Heinz)', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' },
+          { name: 'Banan', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Salta jordnötter', amount: 1, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C och koka riset.',
+          'Strimla och stek kycklingen genomstekt. Knaperstek baconet.',
+          'Lägg kycklingen i en ugnsform och fördela skivad banan ovanpå.',
+          'Vispa grädden lätt och rör ner chilisås. Bred över kycklingen, toppa med bacon och jordnötter och gratinera i 15–20 minuter.'
+        ]
+      },
+      {
+        id: 'k6',
+        title: 'Kyckling Tikka Masala med naanbröd & ris',
+        category: 'Kyckling',
+        time: '25 min',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tikka Masala kryddmix eller sås', amount: 1, unit: 'förp', dept: 'Kryddor & Såser' },
+          { name: 'Crème fraiche eller yoghurt', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Krossade tomater', amount: 1, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Basmatiris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Naanbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' }
+        ],
+        steps: [
+          'Koka basmatiriset enligt anvisningen på förpackningen.',
+          'Skär kycklingen i tärningar och bryn i olja eller smör tills den fått färg.',
+          'Tillsätt tikka masala-krydda, krossade tomater och crème fraiche. Låt sjuda i 10 minuter.',
+          'Värm naanbröden i ugnen eller brödrosten och servera till grytan och riset.'
+        ]
+      },
+      {
+        id: 'k7',
+        title: 'Panerad kycklingschnitzel med stekt potatis',
+        category: 'Kyckling',
+        time: '30 min',
+        ingredients: [
+          { name: 'Kycklingbröstfilé', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Fast potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Ägg', amount: 2, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Ströbröd', amount: 2, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Vetemjöl', amount: 1, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Tärna potatisen och stek den gyllene och mjuk i smör och olja (ca 20 min).',
+          'Skär kycklingfiléerna på längden till tunna schnitzlar och krydda med salt och peppar.',
+          'Vänd filéerna först i vetemjöl, sedan i uppvispat ägg och sist i ströbröd.',
+          'Stek schnitzlarna frasiga i rikligt med smör ca 3 minuter per sida och servera med citronklyfta.'
+        ]
+      },
+      {
+        id: 'k8',
+        title: 'Kycklingburgare med avokadokräm & pommes',
+        category: 'Kyckling',
+        time: '25 min',
+        ingredients: [
+          { name: 'Kycklingburgare eller minutfilé', amount: 4, unit: 'st', dept: 'Kött, Fisk & Veg' },
+          { name: 'Hamburgerbröd', amount: 4, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Avokado', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Crème fraiche', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Pommes frites', amount: 750, unit: 'g', dept: 'Bröd & Frys' }
+        ],
+        steps: [
+          'Tillaga pommes frites i ugn eller airfryer.',
+          'Mosa avokadon med crème fraiche, pressad vitlök/lime och salt till en kräm.',
+          'Stek eller grilla kycklingen genomstekt och gyllene.',
+          'Rosta bröden och montera med kyckling, avokadokräm och skivad rödlök.'
+        ]
+      },
+      {
+        id: 'k9',
+        title: 'Kycklinggryta med champinjoner, dijon & dragon',
+        category: 'Kyckling',
+        time: '25 min',
+        ingredients: [
+          { name: 'Kycklingfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Färska champinjoner', amount: 200, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Dijonsenap', amount: 1.5, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Torkad dragon', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' },
+          { name: 'Potatis eller ris', amount: 800, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka potatis eller ris enligt förpackningen.',
+          'Strimla kycklingen och skiva champinjonerna. Bryn båda i smör tills de fått fin färg.',
+          'Tillsätt vispgrädde, 1 dl vatten, dijonsenap, dragon och salt. Låt puttra i 8 minuter och servera.'
+        ]
+      },
 
-      // KÖTT & FÄRS
+      // ===================== KÖTT & FÄRS (10 ST) =====================
       {
         id: 'm1',
         title: 'Klassiska fredagstacos',
@@ -1344,8 +1544,128 @@
           'Servera biffarna med stekt lök, gräddsås, potatis och lingonsylt.'
         ]
       },
+      {
+        id: 'm5',
+        title: 'Köttfärslimpa med gräddsås, potatis & lingon',
+        category: 'Kött & Färs',
+        time: '55 min',
+        ingredients: [
+          { name: 'Blandfärs', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Ägg', amount: 1, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Ströbröd', amount: 1, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Blanda ströbröd med 1,5 dl vätska och ägg. Rör ner färs, riven lök, salt och peppar.',
+          'Forma en limpa i en smord ugnsform och grädda i ca 35–40 minuter.',
+          'Koka potatisen under tiden och vispa ihop gräddsåsen på skyn från formen.',
+          'Skiva köttfärslimpan och servera med potatis, sås och lingon.'
+        ]
+      },
+      {
+        id: 'm6',
+        title: 'Tacogratäng med nachochips & crème fraiche',
+        category: 'Kött & Färs',
+        time: '30 min',
+        ingredients: [
+          { name: 'Nötfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Tacokrydda', amount: 1, unit: 'påse', dept: 'Kryddor & Såser' },
+          { name: 'Crème fraiche', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Riven ost', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Nachochips', amount: 1, unit: 'påse', dept: 'Skafferi & Pasta' },
+          { name: 'Körsbärstomater', amount: 250, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C. Bryn nötfärsen med tacokrydda och 1 dl vatten.',
+          'Bred ut crème fraiche i botten av en ugnsform och lägg tacofärsen ovanpå.',
+          'Toppa med halverade körsbärstomater, riven ost och nachochips runt kanten.',
+          'Gratinera i ugnen i ca 12–15 minuter tills osten smält och fått fin färg.'
+        ]
+      },
+      {
+        id: 'm7',
+        title: 'Fläskfilégryta med champinjoner & svartvinbärsgelé',
+        category: 'Kött & Färs',
+        time: '30 min',
+        ingredients: [
+          { name: 'Fläskfilé', amount: 550, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Färska champinjoner', amount: 200, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 3, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Svartvinbärsgelé', amount: 1.5, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Kinesisk soja', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Potatis eller ris', amount: 800, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka potatis eller ris enligt anvisningen.',
+          'Putsa och skiva fläskfilén i 1,5 cm tjocka skivor. Skiva champinjonerna.',
+          'Bryn fläskfilén och svampen i smör. Krydda med salt och peppar.',
+          'Häll i vispgrädde, soja, svartvinbärsgelé och 0,5 dl vatten. Låt puttra i 8 minuter och servera.'
+        ]
+      },
+      {
+        id: 'm8',
+        title: 'Kebabtallrik med pommes frites & kebabsås',
+        category: 'Kött & Färs',
+        time: '20 min',
+        ingredients: [
+          { name: 'Kebabkött (fryst eller kylt)', amount: 500, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Pommes frites', amount: 750, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Kebabsås', amount: 1, unit: 'flaska', dept: 'Kryddor & Såser' },
+          { name: 'Isbergssallad', amount: 0.5, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomater', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Feferoni', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Tillaga pommes frites frasiga i ugn eller airfryer.',
+          'Stek kebabköttet på hög värme i stekpanna i ca 5–6 minuter.',
+          'Strimla isbergssallad och skiva tomater och gurka.',
+          'Servera kebab och pommes på tallrik med grönsaker, feferoni och kebabsås.'
+        ]
+      },
+      {
+        id: 'm9',
+        title: 'Biff Stroganoff med ris & saltgurka',
+        category: 'Kött & Färs',
+        time: '25 min',
+        ingredients: [
+          { name: 'Lövbiff eller ryggbiff', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomatpuré', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Dijonsenap', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Koka riset enligt anvisningen på paketet.',
+          'Strimla köttet och hacka löken. Bryn löken mjuk i smör.',
+          'Höj värmen och bryn köttstrimlorna snabbt runt om.',
+          'Rör ner tomatpuré, dijonsenap och vispgrädde. Låt koka ihop i 3 minuter och servera med riset.'
+        ]
+      },
+      {
+        id: 'm10',
+        title: 'Hemgjord pizza med skinka, champinjoner & mozzarella',
+        category: 'Kött & Färs',
+        time: '25 min',
+        ingredients: [
+          { name: 'Färdig pizzadeg / pizzakit', amount: 1, unit: 'förp', dept: 'Mejeri & Ägg' },
+          { name: 'Rökt skinka', amount: 200, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Färska champinjoner', amount: 150, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Mozzarella', amount: 2, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Oregano', amount: 1, unit: 'tsk', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Sätt ugnen på 225–250 °C och låt plåten bli varm i ugnen.',
+          'Rulla ut pizzadegen på bakplåtspapper och bred på tomatsåsen.',
+          'Fördela riven ost, skivad mozzarella, skinka och skivade champinjoner ovanpå.',
+          'Grädda mitt i ugnen i 12–15 minuter tills kanterna är gyllene och frasiga. Toppa med oregano.'
+        ]
+      },
 
-      // FISK & SKALDJUR
+      // ===================== FISK & SKALDJUR (8 ST) =====================
       {
         id: 'f1',
         title: 'Ugnsbakad lax med citron, dill & potatis',
@@ -1406,8 +1726,105 @@
           'Lägg ner torsken i grytan och låt sjuda under lock i 4–5 minuter tills fisken är vit och fast.'
         ]
       },
+      {
+        id: 'f4',
+        title: 'Fiskgratäng med räkor, dill & potatismos',
+        category: 'Fisk & Skaldjur',
+        time: '40 min',
+        ingredients: [
+          { name: 'Torskfilé eller kolja', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Skalade räkor', amount: 200, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Färsk dill', amount: 1, unit: 'kruka', dept: 'Frukt & Grönt' },
+          { name: 'Riven ost', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C. Koka potatisen mjuk och vispa till mos med mjölk och smör.',
+          'Lägg fiskfiléerna i mitten av en ugnsform, salta och spritsa eller klicka potatismoset runt kanterna.',
+          'Koka ihop vispgrädde, fiskbuljong, hackad dill och lite maizena till en sås och häll över fisken.',
+          'Gratinera i ca 20 minuter. Toppa med räkorna precis vid servering så de inte blir sega.'
+        ]
+      },
+      {
+        id: 'f5',
+        title: 'Stekt panerad rödspätta med remoulad & kokt potatis',
+        category: 'Fisk & Skaldjur',
+        time: '25 min',
+        ingredients: [
+          { name: 'Rödspättafilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Ströbröd', amount: 1.5, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Ägg', amount: 1, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Remouladsås', amount: 1, unit: 'tub', dept: 'Kryddor & Såser' },
+          { name: 'Citron', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Skala och koka potatisen i saltat vatten.',
+          'Salta rödspättafiléerna, vänd dem i uppvispat ägg och sedan i ströbröd.',
+          'Stek filéerna gyllenbruna i rikligt med smör i ca 2 minuter per sida.',
+          'Servera med kokt potatis, remouladsås och citronklyftor.'
+        ]
+      },
+      {
+        id: 'f6',
+        title: 'Fisktacos med krispig torsk, mango & vitlökssås',
+        category: 'Fisk & Skaldjur',
+        time: '25 min',
+        ingredients: [
+          { name: 'Panerad torsk eller fiskpinnar', amount: 500, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Fryst tärnad mango', amount: 250, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Rödlök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Gräddfil', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Lime', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Stek fisken frasig enligt anvisning och dela i mindre bitar.',
+          'Blanda tinad mango med finhackad rödlök och pressad lime.',
+          'Smaksätt gräddfilen med pressad vitlök och salt.',
+          'Värm tortillabröden och fyll med krispig fisk, mangosalsa och vitlökssås.'
+        ]
+      },
+      {
+        id: 'f7',
+        title: 'Lax i ugn med pesto- & parmesantäcke',
+        category: 'Fisk & Skaldjur',
+        time: '25 min',
+        ingredients: [
+          { name: 'Laxfilé', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Grön pesto', amount: 3, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Parmesanost', amount: 1, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Potatis eller tagliatelle', amount: 800, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Körsbärstomater', amount: 250, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C och sätt på potatis eller pasta.',
+          'Lägg laxfiléerna i en ugnsform, salta lätt, bred på grön pesto och strö över riven parmesan.',
+          'Lägg hela körsbärstomater runt laxen och baka i ugnen i ca 15 minuter.'
+        ]
+      },
+      {
+        id: 'f8',
+        title: 'Räkgryta med curry, banan & ris',
+        category: 'Fisk & Skaldjur',
+        time: '20 min',
+        ingredients: [
+          { name: 'Skalade räkor', amount: 400, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Jasminris', amount: 4, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 2.5, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Curry', amount: 1, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Banan', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka riset enligt förpackningen. Tina räkorna och låt dem rinna av väl.',
+          'Fräs hackad lök och curry i smör i 2 minuter. Häll i vispgrädde och en nypa salt och låt sjuda 5 minuter.',
+          'Vänd ner skivad banan och räkorna precis innan servering så räkorna bara blir varma.'
+        ]
+      },
 
-      // HUSMANSKOST
+      // ===================== HUSMANSKOST (9 ST) =====================
       {
         id: 'h1',
         title: 'Korvstroganoff med ris',
@@ -1486,8 +1903,103 @@
           'Häll pannkakssmeten över det varma fläsket och grädda mitt i ugnen i ca 25 minuter tills pannkakan stannat och fått fin färg.'
         ]
       },
+      {
+        id: 'h5',
+        title: 'Pytt i panna med stekt ägg & rödbetor',
+        category: 'Husmanskost',
+        time: '20 min',
+        ingredients: [
+          { name: 'Pytt i panna (ox eller klassisk)', amount: 800, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Ägg', amount: 4, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Inlagda rödbetor', amount: 1, unit: 'burk', dept: 'Kryddor & Såser' },
+          { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Stek pytt i panna i smör i en stor stekpanna på medelhög värme i ca 10–12 minuter tills potatisen fått fin stekyta.',
+          'Stek äggen i en separat panna efter önskad stekgrad.',
+          'Servera pytten med stekt ägg och inlagda rödbetor.'
+        ]
+      },
+      {
+        id: 'h6',
+        title: 'Falukorv i ugn med ost, senap & potatismos',
+        category: 'Husmanskost',
+        time: '35 min',
+        ingredients: [
+          { name: 'Falukorv', amount: 600, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Mjölig potatis', amount: 1000, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Senap', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Tomater', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Mjölk', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Sätt ugnen på 225 °C. Skala och koka potatisen till mos.',
+          'Skär djupa snitt i falukorven utan att skära helt igenom. Fyll snitten med senap, tomatskivor och riven ost.',
+          'Gratinera korven mitt i ugnen i ca 20 minuter och servera med nyvispat potatismos.'
+        ]
+      },
+      {
+        id: 'h7',
+        title: 'Raggmunk med stekt fläsk & rårörda lingon',
+        category: 'Husmanskost',
+        time: '35 min',
+        ingredients: [
+          { name: 'Fast potatis', amount: 800, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Rimmat sidfläsk skivat', amount: 400, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Mjölk', amount: 4, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Vetemjöl', amount: 2, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Ägg', amount: 1, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Lingonsylt', amount: 1.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Vispa ihop vetemjöl, mjölk, ägg och 1 tsk salt till en slät smet.',
+          'Skala och riv potatisen grovt och vänd ner direkt i smeten.',
+          'Stek tunna raggmunkar i smör ca 3 minuter per sida. Stek fläsket knaprigt i en annan panna.',
+          'Servera raggmunkarna nygräddade med fläsk och lingon.'
+        ]
+      },
+      {
+        id: 'h8',
+        title: 'Kålpudding med gräddsås, kokt potatis & lingon',
+        category: 'Husmanskost',
+        time: '55 min',
+        ingredients: [
+          { name: 'Blandfärs', amount: 500, unit: 'g', dept: 'Kött, Fisk & Veg' },
+          { name: 'Vitkål', amount: 600, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Potatis', amount: 900, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Mörk sirap', amount: 1.5, unit: 'msk', dept: 'Skafferi & Pasta' },
+          { name: 'Vispgrädde', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Lingonsylt', amount: 1, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Strimla vitkålen och bryn den i smör och sirap tills den mjuknat och fått fin färg.',
+          'Blanda blandfärsen med 1 dl vatten/grädde, salt, peppar och hälften av kålen.',
+          'Lägg färssmeten i en ugnsform, täck med resten av vitkålen och grädda i ca 35–40 minuter.',
+          'Koka potatisen under tiden och gör en gräddsås på skyn. Servera med lingon.'
+        ]
+      },
+      {
+        id: 'h9',
+        title: 'Ärtsoppa med fläsk & pannkakor med sylt',
+        category: 'Husmanskost',
+        time: '25 min',
+        ingredients: [
+          { name: 'Färdig ärtsoppa på rulle/burk', amount: 2, unit: 'st', dept: 'Skafferi & Pasta' },
+          { name: 'Senap', amount: 2, unit: 'msk', dept: 'Kryddor & Såser' },
+          { name: 'Ägg', amount: 3, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Mjölk', amount: 6, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Vetemjöl', amount: 3, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Jordgubbssylt', amount: 1.5, unit: 'dl', dept: 'Kryddor & Såser' }
+        ],
+        steps: [
+          'Värm ärtsoppan försiktigt i en kastrull under omrörning och krydda med lite timjan.',
+          'Vispa ihop mjöl, mjölk, ägg och en nypa salt till en pannkakssmet.',
+          'Grädda tunna pannkakor i smör och servera efter ärtsoppan med sylt.'
+        ]
+      },
 
-      // VEGETARISKT
+      // ===================== VEGETARISKT (7 ST) =====================
       {
         id: 'v1',
         title: 'Halloumistroganoff med ris',
@@ -1545,16 +2057,95 @@
           'Stek halloumiskivorna i lite olja ca 2 minuter per sida tills de fått fin yta.',
           'Rosta hamburgerbröden och fyll med halloumi, avokado, rödlök och valfri dressing.'
         ]
+      },
+      {
+        id: 'v4',
+        title: 'Vegetariska tacos med svarta bönor & guacamole',
+        category: 'Vegetariskt',
+        time: '20 min',
+        ingredients: [
+          { name: 'Svarta bönor', amount: 2, unit: 'förp', dept: 'Skafferi & Pasta' },
+          { name: 'Tortillabröd', amount: 8, unit: 'st', dept: 'Bröd & Frys' },
+          { name: 'Tacokrydda', amount: 1, unit: 'påse', dept: 'Kryddor & Såser' },
+          { name: 'Avokado', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Majs', amount: 1, unit: 'burk', dept: 'Skafferi & Pasta' },
+          { name: 'Riven ost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Skölj de svarta bönorna och fräs dem i en stekpanna med tacokrydda och 0,5 dl vatten i 5 minuter.',
+          'Mosa avokadon med pressad lime och salt till en snabb guacamole.',
+          'Värm tortillabröden och servera med bönröran, guacamole, majs och riven ost.'
+        ]
+      },
+      {
+        id: 'v5',
+        title: 'Krämig svamprisotto med parmesan',
+        category: 'Vegetariskt',
+        time: '30 min',
+        ingredients: [
+          { name: 'Avorioris (risottoris)', amount: 3.5, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Färska champinjoner', amount: 250, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Parmesanost', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gul lök', amount: 1, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Grönsaksbuljongtärning', amount: 2, unit: 'st', dept: 'Kryddor & Såser' },
+          { name: 'Smör', amount: 2, unit: 'msk', dept: 'Mejeri & Ägg' }
+        ],
+        steps: [
+          'Koka upp 1 liter vatten med grönsaksbuljongtärningarna i en kastrull.',
+          'Finhacka löken och fräs blank i smör tillsammans med risottoriset i 2 minuter.',
+          'Späd med varm buljong en slev i taget under omrörning i ca 18–20 minuter tills riset är krämigt med kärna.',
+          'Stek champinjonerna gyllenbruna vid sidan om och vänd ner dem tillsammans med riven parmesan på slutet.'
+        ]
+      },
+      {
+        id: 'v6',
+        title: 'Spenat- och fetaostpaj med körsbärstomater',
+        category: 'Vegetariskt',
+        time: '45 min',
+        ingredients: [
+          { name: 'Färdig pajdeg', amount: 1, unit: 'förp', dept: 'Mejeri & Ägg' },
+          { name: 'Färsk eller fryst spenat', amount: 200, unit: 'g', dept: 'Frukt & Grönt' },
+          { name: 'Fetaost', amount: 150, unit: 'g', dept: 'Mejeri & Ägg' },
+          { name: 'Ägg', amount: 3, unit: 'st', dept: 'Mejeri & Ägg' },
+          { name: 'Vispgrädde', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Körsbärstomater', amount: 150, unit: 'g', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Sätt ugnen på 200 °C. Tryck ut pajdegen i en pajform och förgrädda i 10 minuter.',
+          'Fräs spenaten snabbt tills vätskan försvunnit. Lägg spenat och smulad fetaost i pajskalet.',
+          'Vispa ihop ägg, grädde, salt och svartpeppar och häll över. Toppa med halverade tomater.',
+          'Grädda mitt i ugnen i ca 25–30 minuter tills äggstanningen stannat.'
+        ]
+      },
+      {
+        id: 'v7',
+        title: 'Falafeltallrik med vitlökssås & bulgur',
+        category: 'Vegetariskt',
+        time: '20 min',
+        ingredients: [
+          { name: 'Falafel (fryst eller kyld)', amount: 450, unit: 'g', dept: 'Bröd & Frys' },
+          { name: 'Bulgur eller couscous', amount: 3, unit: 'dl', dept: 'Skafferi & Pasta' },
+          { name: 'Gräddfil eller matyoghurt', amount: 2, unit: 'dl', dept: 'Mejeri & Ägg' },
+          { name: 'Gurka', amount: 0.5, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Tomater', amount: 2, unit: 'st', dept: 'Frukt & Grönt' },
+          { name: 'Vitlöksklyfta', amount: 1, unit: 'st', dept: 'Frukt & Grönt' }
+        ],
+        steps: [
+          'Koka bulgur eller couscous enligt anvisningen på paketet.',
+          'Stek falafeln gyllenbrun och frasig i olja på medelhög värme.',
+          'Blanda gräddfil med pressad vitlök och en nypa salt.',
+          'Servera falafeln med bulgur, hackad gurka, tomater och vitlökssås.'
+        ]
       }
     ];
 
     // =========================================================================
     // 3. STATE & LOKAL SPARNING
     // =========================================================================
-    const STORAGE_KEY = 'veckomenyn14_state_v3';
+    const STORAGE_KEY = 'veckomenyn14_state_v4';
 
     let state = {
-      plan: [], // 14 objects: { day, id, title, category, time, locked, ingredients: [], steps: [] }
+      plan: [],
       portions: 4,
       minPasta: 3,
       selectedCategories: [...ALL_CATEGORIES],
@@ -1565,10 +2156,10 @@
       history: []
     };
 
-    let activeSubTab = 'combined'; // 'combined' | 'perDish'
-    let expandedDays = {}; // idx -> boolean
-    let dayActiveTab = {}; // idx -> 'ingredients' | 'steps'
-    let completedSteps = {}; // "idx_stepIdx" -> boolean
+    let activeSubTab = 'combined';
+    let expandedDays = {};
+    let dayActiveTab = {};
+    let completedSteps = {};
     let editingDayIndex = null;
     let wakeLock = null;
 
@@ -1582,11 +2173,10 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('veckomenyn14_state_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('veckomenyn14_state_v3') || localStorage.getItem('veckomenyn14_state_v2');
         if (raw) {
           const parsed = JSON.parse(raw);
           state = { ...state, ...parsed };
-          // Fyll på receptsteg på befintliga sparade dagar om de saknas
           if (Array.isArray(state.plan)) {
             state.plan.forEach((d) => {
               if (!d.steps || d.steps.length === 0) {
@@ -1616,7 +2206,7 @@
       clearTimeout(window._toastTimer);
       window._toastTimer = setTimeout(() => {
         el.style.display = 'none';
-      }, 2600);
+      }, 2800);
     }
 
     // =========================================================================
@@ -1714,7 +2304,7 @@
     }
 
     // =========================================================================
-    // 5. GENERATOR FÖR 14 DAGAR
+    // 5. GENERATOR FÖR 14 UNIKA DAGAR (GARANTERAT UTAN KOPIOR)
     // =========================================================================
     function getExcludedWords() {
       return state.excludedText
@@ -1723,11 +2313,11 @@
         .filter(Boolean);
     }
 
-    function getAllAvailableRecipes() {
+    function getAllAvailableRecipes(ignoreCategoryFilter = false) {
       const excluded = getExcludedWords();
       const combined = [...state.customRecipes, ...BASE_RECIPES];
       return combined.filter((r) => {
-        if (!state.selectedCategories.includes(r.category)) return false;
+        if (!ignoreCategoryFilter && !state.selectedCategories.includes(r.category)) return false;
         if (excluded.length > 0) {
           const hasExcluded = r.ingredients.some((ing) =>
             excluded.some((ex) => ing.name.toLowerCase().includes(ex))
@@ -1738,11 +2328,16 @@
       });
     }
 
-    function pickRandom(arr, usedIds) {
-      const fresh = arr.filter((r) => !usedIds.has(r.id));
-      const pool = fresh.length > 0 ? fresh : arr;
-      if (pool.length === 0) return null;
-      return pool[Math.floor(Math.random() * pool.length)];
+    function normalizeDishTitle(title) {
+      return (title || '').trim().toLowerCase();
+    }
+
+    function pickStrictlyUnique(arr, usedIds, usedTitles) {
+      const uniqueCandidates = arr.filter(
+        (r) => !usedIds.has(r.id) && !usedTitles.has(normalizeDishTitle(r.title))
+      );
+      if (uniqueCandidates.length === 0) return null;
+      return uniqueCandidates[Math.floor(Math.random() * uniqueCandidates.length)];
     }
 
     function cloneRecipeToDay(picked, dayNumber, locked = false) {
@@ -1759,23 +2354,30 @@
     }
 
     function generate14DayPlan(silent = false) {
-      const pool = getAllAvailableRecipes();
-      if (pool.length === 0) {
-        showToast('Inga rätter matchar dina filter – bocka i fler kategorier!');
+      let pool = getAllAvailableRecipes(false);
+      const fallbackPool = getAllAvailableRecipes(true);
+
+      if (pool.length === 0 && fallbackPool.length === 0) {
+        showToast('Inga rätter kvar efter dina uteslutningar – rensa filterfältet!');
         return;
       }
 
       const oldPlan = state.plan || [];
       const newPlan = new Array(14).fill(null);
       const usedIds = new Set();
+      const usedTitles = new Set();
+      let neededFallback = false;
 
+      // 1. Behåll låsta dagar och registrera dem som använda
       for (let i = 0; i < 14; i++) {
         if (oldPlan[i] && oldPlan[i].locked) {
           newPlan[i] = JSON.parse(JSON.stringify(oldPlan[i]));
           usedIds.add(oldPlan[i].id);
+          usedTitles.add(normalizeDishTitle(oldPlan[i].title));
         }
       }
 
+      // 2. Fyll upp till minst antal önskade pastarätter (strikt unika)
       let pastaCount = newPlan.filter((d) => d && d.category === 'Pasta').length;
       const pastaPool = pool.filter((r) => r.category === 'Pasta');
 
@@ -1786,16 +2388,18 @@
       openIndices.sort(() => Math.random() - 0.5);
 
       for (const idx of openIndices) {
-        if (pastaCount < state.minPasta && pastaPool.length > 0) {
-          const picked = pickRandom(pastaPool, usedIds);
+        if (pastaCount < state.minPasta) {
+          const picked = pickStrictlyUnique(pastaPool, usedIds, usedTitles);
           if (picked) {
             newPlan[idx] = cloneRecipeToDay(picked, idx + 1, false);
             usedIds.add(picked.id);
+            usedTitles.add(normalizeDishTitle(picked.title));
             pastaCount++;
           }
         }
       }
 
+      // 3. Fyll resterande dagar utan någon som helst dubblett
       for (let i = 0; i < 14; i++) {
         if (newPlan[i]) {
           newPlan[i].day = i + 1;
@@ -1803,10 +2407,22 @@
         }
         const prevCat = i > 0 && newPlan[i - 1] ? newPlan[i - 1].category : null;
         const variedPool = pool.filter((r) => r.category !== prevCat);
-        const picked = pickRandom(variedPool.length > 0 ? variedPool : pool, usedIds) || pool[0];
 
-        newPlan[i] = cloneRecipeToDay(picked, i + 1, false);
-        usedIds.add(picked.id);
+        let picked =
+          pickStrictlyUnique(variedPool, usedIds, usedTitles) ||
+          pickStrictlyUnique(pool, usedIds, usedTitles);
+
+        // Om användaren valt för få kategorier för 14 unika rätter, hämta unika rätter från övriga kategorier så inga kopior någonsin skapas
+        if (!picked) {
+          picked = pickStrictlyUnique(fallbackPool, usedIds, usedTitles);
+          if (picked) neededFallback = true;
+        }
+
+        if (picked) {
+          newPlan[i] = cloneRecipeToDay(picked, i + 1, false);
+          usedIds.add(picked.id);
+          usedTitles.add(normalizeDishTitle(picked.title));
+        }
       }
 
       state.plan = newPlan;
@@ -1814,17 +2430,29 @@
       saveState();
       renderPlan();
       renderShoppingList();
-      if (!silent) showToast('Ny 14-dagars matsedel med recept skapad!');
+
+      if (!silent) {
+        if (neededFallback) {
+          showToast('14 unika rätter skapade (fyllde på från fler kategorier för att undvika dubbletter)');
+        } else {
+          showToast('Ny 14-dagars matsedel med 14 helt unika rätter skapad!');
+        }
+      }
     }
 
     function swapSingleDay(index) {
-      const pool = getAllAvailableRecipes();
-      if (pool.length === 0) return;
-      const currentId = state.plan[index].id;
-      const candidates = pool.filter((r) => r.id !== currentId);
-      const picked = candidates.length > 0
-        ? candidates[Math.floor(Math.random() * candidates.length)]
-        : pool[0];
+      let pool = getAllAvailableRecipes(false);
+      const usedIds = new Set(state.plan.map((d) => d.id));
+      const usedTitles = new Set(state.plan.map((d) => normalizeDishTitle(d.title)));
+
+      let picked = pickStrictlyUnique(pool, usedIds, usedTitles);
+      if (!picked) {
+        picked = pickStrictlyUnique(getAllAvailableRecipes(true), usedIds, usedTitles);
+      }
+      if (!picked) {
+        showToast('Alla tillgängliga unika rätter används redan i listan!');
+        return;
+      }
 
       state.plan[index] = cloneRecipeToDay(picked, index + 1, state.plan[index].locked);
       saveState();
@@ -1835,7 +2463,21 @@
 
     function pinRecipeToPlan(recipe) {
       if (!state.plan || state.plan.length !== 14) generate14DayPlan(true);
-      let targetIdx = state.plan.findIndex((d) => !d.locked && d.id !== recipe.id);
+
+      // Kontrollera om rätten redan finns i 14-dagarsmenyn så inga kopior skapas
+      const existingIdx = state.plan.findIndex(
+        (d) => d.id === recipe.id || normalizeDishTitle(d.title) === normalizeDishTitle(recipe.title)
+      );
+      if (existingIdx !== -1) {
+        state.plan[existingIdx].locked = true;
+        expandedDays[existingIdx] = true;
+        saveState();
+        renderPlan();
+        showToast(`"${recipe.title}" finns redan på Dag ${existingIdx + 1} och är nu låst!`);
+        return;
+      }
+
+      let targetIdx = state.plan.findIndex((d) => !d.locked);
       if (targetIdx === -1) targetIdx = 0;
 
       state.plan[targetIdx] = cloneRecipeToDay(recipe, targetIdx + 1, true);
@@ -1959,10 +2601,11 @@
       document.getElementById('portionsSelect').value = String(state.portions);
       document.getElementById('minPastaInput').value = state.minPasta;
       document.getElementById('excludeInput').value = state.excludedText;
-      document.getElementById('headerSubtitle').textContent = `14 dagar • ${state.portions} portioner/rätt`;
+      document.getElementById('headerSubtitle').textContent = `14 unika rätter • ${state.portions} port/rätt`;
 
       let html = '';
       state.plan.forEach((item, idx) => {
+        if (!item) return;
         if (idx === 0) html += `<div class="week-heading">Vecka 1 (Dag 1–7)</div>`;
         if (idx === 7) html += `<div class="week-heading">Vecka 2 (Dag 8–14)</div>`;
 
@@ -2014,7 +2657,7 @@
                 <button class="btn-ghost btn-sm" onclick="toggleLockDay(${idx})" title="Lås/lås upp">
                   ${item.locked ? '🔒' : '🔓'}
                 </button>
-                <button class="btn-ghost btn-sm" onclick="swapSingleDay(${idx})" title="Slumpa ny rätt">🔄</button>
+                <button class="btn-ghost btn-sm" onclick="swapSingleDay(${idx})" title="Slumpa ny unik rätt">🔄</button>
               </div>
             </div>
 
